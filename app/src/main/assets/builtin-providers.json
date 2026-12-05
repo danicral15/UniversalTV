@@ -3311,5 +3311,188 @@
     "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
+  },
+  {
+    "id": "user-adult-reference-1",
+    "name": "Lista +18 · 1",
+    "url": "https://www.achoapps.com/listas/adultos.m3u",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-adult-reference-2",
+    "name": "Lista +18 · 2",
+    "url": "http://bit.ly/playliistXXXX",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-adult-reference-3",
+    "name": "Lista +18 · 3",
+    "url": "http://bit.ly/XXfull18",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-adult-reference-4",
+    "name": "Lista +18 · 4",
+    "url": "http://bit.ly/cinemayores18",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-adult-reference-5",
+    "name": "Lista +18 · 5",
+    "url": "https://bit.ly/ftv-xxx",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-adult-reference-6",
+    "name": "Lista +18 · 6",
+    "url": "http://bit.ly/lista18full",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-adult-reference-7",
+    "name": "Lista +18 · 7",
+    "url": "http://bit.ly/adul0sxx",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-adult-reference-8",
+    "name": "Lista +18 · 8",
+    "url": "http://bit.ly/adultos3D",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Registrada; sección +18 no implementada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "user-novelas-ambiguous-reference",
+    "name": "Lista de novelas · enlace con espacio",
+    "url": "http://bit.ly/webclickNovela%20s",
+    "originalUrl": "http://bit.ly/webclickNovela s",
+    "type": "reference",
+    "categories": [
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Texto de captura contiene un espacio; URL no confirmada",
+    "playback": "No importación automática",
+    "provenance": "Captura aportada por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": false
   }
 ]
