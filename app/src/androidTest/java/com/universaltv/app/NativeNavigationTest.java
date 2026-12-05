@@ -34,6 +34,7 @@ public class NativeNavigationTest {
                 if(done[0]){ok=true;break;}Thread.sleep(250);
             }
             assertTrue("No se alcanzó el estado nativo esperado: "+category,ok);assertEquals("No debe iniciar navegador",0,monitor.getHits());
+            if(category.equals("movies")&&!external&&!brokenFirst){inst.runOnMainSync(()->{try{Field view=MainActivity.class.getDeclaredField("playerView");view.setAccessible(true);((androidx.media3.ui.PlayerView)view.get(activity)).showController();}catch(Exception e){throw new RuntimeException(e);}});Thread.sleep(300);android.graphics.Bitmap bitmap=inst.getUiAutomation().takeScreenshot();if(bitmap!=null){java.io.File dir=activity.getExternalFilesDir("screenshots");if(dir!=null){dir.mkdirs();try(java.io.FileOutputStream out=new java.io.FileOutputStream(new java.io.File(dir,"02-reproductor.png"))){bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);}}bitmap.recycle();}}
         }finally{inst.runOnMainSync(activity::finish);inst.removeMonitor(monitor);}
     }
     @Test public void movieUsesNative()throws Exception{check("movies",false,false);}
