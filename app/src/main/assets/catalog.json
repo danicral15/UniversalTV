@@ -1,0 +1,78 @@
+[
+  {
+    "title": "RTVCPlay · televisión colombiana",
+    "category": "tv",
+    "description": "Portal oficial: Señal Colombia y Canal Institucional.",
+    "type": "web",
+    "urls": [
+      "https://rtvcplay.co/"
+    ]
+  },
+  {
+    "title": "Teledeporte · RTVE",
+    "category": "sports",
+    "description": "Programación deportiva oficial; puede tener restricciones geográficas.",
+    "type": "web",
+    "urls": [
+      "https://www.rtve.es/play/teledeporte/"
+    ]
+  },
+  {
+    "title": "Big Buck Bunny",
+    "category": "movies",
+    "description": "Cortometraje abierto de Blender Foundation · muestra MP4.",
+    "type": "media",
+    "urls": [
+      "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+    ],
+    "credit": "© 2008 Blender Foundation / www.bigbuckbunny.org · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+    "year": "2008"
+  },
+  {
+    "title": "Sintel",
+    "category": "movies",
+    "description": "Cortometraje abierto de Blender Foundation · muestra MP4.",
+    "type": "media",
+    "urls": [
+      "https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+    ]
+  },
+  {
+    "title": "RTVCPlay · series",
+    "category": "series",
+    "description": "Series y producciones colombianas en el portal oficial.",
+    "type": "web",
+    "urls": [
+      "https://rtvcplay.co/"
+    ]
+  },
+  {
+    "title": "Crunchyroll",
+    "category": "anime",
+    "description": "Portal oficial en español; puede exigir cuenta o suscripción.",
+    "type": "web",
+    "urls": [
+      "https://www.crunchyroll.com/es/"
+    ]
+  },
+  {
+    "title": "SomaFM · Live",
+    "category": "radio",
+    "description": "Radio por internet · MP3 con servidor alternativo.",
+    "type": "media",
+    "urls": [
+      "https://ice5.somafm.com/live-128-mp3",
+      "https://ice2.somafm.com/live-128-mp3"
+    ]
+  },
+  {
+    "title": "SomaFM · Groove Salad",
+    "category": "radio",
+    "description": "Música ambiental · transmisión MP3.",
+    "type": "media",
+    "urls": [
+      "https://ice5.somafm.com/groovesalad-128-mp3"
+    ]
+  }
+]
