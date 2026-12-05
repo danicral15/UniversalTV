@@ -28,13 +28,14 @@ public class ExternalPlaybackTest {
         Activity activity=inst.startActivitySync(intent);
         AtomicReference<ExoPlayer> ref=new AtomicReference<>();
         AtomicReference<String> error=new AtomicReference<>();
+        java.util.concurrent.atomic.AtomicInteger frames=new java.util.concurrent.atomic.AtomicInteger();
         CountDownLatch firstFrame=new CountDownLatch(1);
         try{
             inst.runOnMainSync(()->{
                 SurfaceView view=new SurfaceView(activity);
                 activity.setContentView(view);
                 ExoPlayer player=new ExoPlayer.Builder(activity).build();
-                ref.set(player);player.setVideoSurfaceView(view);
+                ref.set(player);player.setVideoSurfaceView(view);player.setVideoFrameMetadataListener((presentationTimeUs,releaseTimeNs,format,mediaFormat)->frames.incrementAndGet());
                 player.addListener(new Player.Listener(){
                     @Override public void onRenderedFirstFrame(){firstFrame.countDown();}
                     @Override public void onPlayerError(PlaybackException e){error.set(e.getErrorCodeName()+" : "+e.getMessage());firstFrame.countDown();}
@@ -43,13 +44,14 @@ public class ExternalPlaybackTest {
             });
             assertTrue("No hubo primer fotograma en 45 s",firstFrame.await(45,TimeUnit.SECONDS));
             assertNull("Media3: "+error.get(),error.get());
-            long[] pos=new long[2];
-            inst.runOnMainSync(()->pos[0]=ref.get().getCurrentPosition());
+            long[] pos=new long[2];boolean[] live=new boolean[1];int before=frames.get();
+            inst.runOnMainSync(()->{pos[0]=ref.get().getCurrentPosition();live[0]=ref.get().isCurrentMediaItemLive();});
             Thread.sleep(1500);
             inst.runOnMainSync(()->pos[1]=ref.get().getCurrentPosition());
             assertNull("Media3: "+error.get(),error.get());
-            assertTrue("Sin avance de reproducción: "+pos[0]+" -> "+pos[1],pos[1]-pos[0]>=500);
-            android.util.Log.i("UniversalTVTest","FIRST_FRAME_OK progress_ms="+(pos[1]-pos[0])+" "+url);
+            assertTrue("Sin nuevos fotogramas",frames.get()>before);
+            if(!live[0])assertTrue("Sin avance de reproducción VOD: "+pos[0]+" -> "+pos[1],pos[1]-pos[0]>=500);
+            android.util.Log.i("UniversalTVTest","FIRST_FRAME_OK frames="+frames.get()+" live="+live[0]+" progress_ms="+(pos[1]-pos[0])+" "+url);
         }finally{inst.runOnMainSync(()->{if(ref.get()!=null)ref.get().release();activity.finish();});}
     }
 }
