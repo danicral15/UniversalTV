@@ -45,6 +45,7 @@ final class BuiltinStore extends SQLiteOpenHelper {
         List<String> ids=new ArrayList<>();try(Cursor c=getReadableDatabase().rawQuery("SELECT id FROM entries WHERE "+w+" GROUP BY id ORDER BY max(media) DESC,min(rank),id LIMIT ? OFFSET ?",args.toArray(new String[0]))){while(c.moveToNext())ids.add(c.getString(0));}
         List<Catalog.Entry> out=new ArrayList<>();for(String id:ids)out.addAll(byId(id,off));return Catalog.combine(out);
     }
+    Set<String> orphanSubscriptions(Collection<String> urls){Set<String> keep=new HashSet<>(),out=new HashSet<>();for(String u:urls)try{keep.add("subscription:"+ProviderEngine.hash(u));}catch(Exception ignored){}try(Cursor c=getReadableDatabase().rawQuery("SELECT provider FROM status WHERE provider LIKE 'subscription:%'",null)){while(c.moveToNext())if(!keep.contains(c.getString(0)))out.add(c.getString(0));}return out;}
     List<Catalog.Entry> auditPage(int offset,int limit,Set<String> off){return page("all","",offset,limit,true,off);}
     List<Catalog.Entry> byId(String id,Set<String> off){List<String> a=new ArrayList<>();a.add(id);String w=exclusion(off,a);List<Catalog.Entry> out=new ArrayList<>();try(Cursor c=getReadableDatabase().rawQuery("SELECT body FROM entries WHERE id=?"+w,a.toArray(new String[0]))){while(c.moveToNext())try{out.addAll(Catalog.parseJson("["+c.getString(0)+"]"));}catch(Exception ignored){}}return Catalog.combine(out);}
 }
