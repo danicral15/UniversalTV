@@ -90,7 +90,7 @@
   },
   {
     "id": "iptv-org",
-    "name": "IPTV-org",
+    "name": "IPTV-org · Índice general",
     "url": "https://iptv-org.github.io/iptv/index.m3u",
     "type": "m3u",
     "categories": [
@@ -103,12 +103,12 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "review required",
-    "playback": "not activated; individual source rights not audited",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
-    "terms": "https://github.com/iptv-org/iptv#legal",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "free-tv",
@@ -1451,6 +1451,138 @@
     "status": "Añadida por el usuario; sin comprobar disponibilidad",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "iptv-org-music",
+    "name": "IPTV-org · Música",
+    "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "https://github.com/iptv-org/iptv",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "iptv-org-movies",
+    "name": "IPTV-org · Canales de cine",
+    "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "https://github.com/iptv-org/iptv",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "iptv-org-sports",
+    "name": "IPTV-org · Deportes",
+    "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "https://github.com/iptv-org/iptv",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "iptv-org-index-category",
+    "name": "IPTV-org · Índice por categoría",
+    "url": "https://iptv-org.github.io/iptv/index.category.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "https://github.com/iptv-org/iptv",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "iptv-org-index-country",
+    "name": "IPTV-org · Índice por país",
+    "url": "https://iptv-org.github.io/iptv/index.country.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "https://github.com/iptv-org/iptv",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "iptv-org-index-language",
+    "name": "IPTV-org · Índice por idioma",
+    "url": "https://iptv-org.github.io/iptv/index.language.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
