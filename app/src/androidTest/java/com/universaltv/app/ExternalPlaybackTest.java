@@ -21,7 +21,7 @@ public class ExternalPlaybackTest {
     @Test public void mp4Google() throws Exception { play("https://storage.googleapis.com/exoplayer-test-media-1/gen-3/screens/dash-vod-single-segment/video-avc-baseline-480.mp4"); }
     @Test public void dashIF() throws Exception { play("https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd"); }
     @Test public void dashVod() throws Exception { play("https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd"); }
-    @Test public void bigBuckBunnyFilm() throws Exception { play("https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"); }
+    @Test public void springFilm() throws Exception { play("https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm"); }
     private void play(String url) throws Exception {
         android.app.Instrumentation inst=InstrumentationRegistry.getInstrumentation();
         Intent intent=new Intent(inst.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
