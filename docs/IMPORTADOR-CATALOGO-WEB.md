@@ -1,0 +1,3 @@
+# Importador de catálogos públicos web
+
+Desde Más → Mis páginas web → Importar catálogo público, o Servidores → Añadir proveedor personalizado → Catálogo web público. Acepta RSS, Atom y JSON-LD publicados directamente en una URL HTTPS, con máximo 200 fichas. Las fichas se integran en las categorías existentes y se guardan mediante las suscripciones; se actualizan con el mecanismo de refresco. No se ejecutan scripts, no se recorren enlaces, no se extraen vídeos de HTML ni se importan enlaces de reproducción de metadatos. La reproducción existente de fuentes autorizadas permanece sin cambios. Pruebas unitarias añadidas, ejecución pendiente.
