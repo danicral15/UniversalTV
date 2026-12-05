@@ -54,7 +54,7 @@ final class AddonCatalog {
         List<Catalog.Entry> out=new ArrayList<>();
         for(String u:manifests){try{String raw=owns(e,u)?rawId(e,u):StreamResolver.streamId(e);if(raw.isEmpty()||!StreamResolver.safeId(raw))continue;
             StreamResolver.Addon a=new StreamResolver.Addon(u,loader.get(u));if(!a.supportsResource("meta","series",raw))continue;JSONObject m=new JSONObject(loader.get(a.base+"meta/series/"+raw+".json")).optJSONObject("meta");if(m==null||!raw.equals(m.optString("id")))continue;JSONArray videos=m.optJSONArray("videos");if(videos==null)continue;
-            for(int i=0;i<videos.length();i++){JSONObject v=videos.optJSONObject(i);if(v==null)continue;Catalog.Entry item=preview(v,"series",u,a.name,true);if(item!=null)out.add(item);}
+            for(int i=0;i<videos.length();i++){JSONObject v=videos.optJSONObject(i);if(v==null)continue;Catalog.Entry item=preview(v,"series",u,a.name,true);if(item!=null){JSONArray streams=v.optJSONArray("streams");if(streams!=null){List<String> urls=new ArrayList<>();for(StreamResolver.Candidate c:StreamResolver.parseStreams(new JSONObject().put("streams",streams).toString(),a.name))urls.add(c.url);if(!urls.isEmpty())item=new Catalog.Entry(item.title,item.category,item.description,"media",urls,item.key,item.poster,item.year,item.aliases,item.credit);}out.add(item);}}
         }catch(Exception ignored){}}
         return Catalog.combine(out);
     }
