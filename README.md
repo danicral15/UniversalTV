@@ -36,3 +36,6 @@ Se conserva la app y el identificador de paquete de 0.1.0. Nuevo `ProviderEngine
 Consulte `docs/PROVEEDORES.md` y `docs/PRUEBAS.md`. Compilación: `gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug` (JDK 17, SDK 35, Gradle 8.9), o GitHub Actions. APK debug para pruebas, no lanzamiento firmado de producción. Los catálogos se actualizan al entrar y cada 30 minutos mientras la actividad permanece abierta. Los manifiestos son propios (no son todavía addons Stremio). No se ha verificado la compilación ni la reproducción en este entorno.
 
 Nuevo adaptador Wikimedia Commons: archivos de vídeo abiertos filtrados por licencia declarada, con créditos; no es un catálogo exclusivo de largometrajes. Android mínimo 7.0 (API 24). El motor de clasificación actual utiliza fallos observados durante la sesión; no evalúa aún bitrate, idioma o estabilidad histórica. 
+
+## Cambios 0.3.0
+Continúa sobre 0.2.0. Ver `docs/INGENIERIA-REFERENCIA.md`, inventario `docs/APK-AUDIT.json` y `docs/PRUEBAS.md`. Nueva interfaz TV y móvil, importación local M3U y XMLTV, episodios, preferencias de pistas, calidad y posición VOD. La compilación sigue pendiente de validación. Los vídeos de fuentes con licencia abierta se distinguen de fichas y portales. Las APK adjuntas no forman parte del proyecto.

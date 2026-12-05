@@ -36,7 +36,9 @@
     "type": "media",
     "urls": [
       "https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
-    ]
+    ],
+    "credit": "© Blender Foundation · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm · sin modificaciones",
+    "year": "2010"
   },
   {
     "title": "RTVCPlay · series",
@@ -74,5 +76,28 @@
     "urls": [
       "https://ice5.somafm.com/groovesalad-128-mp3"
     ]
+  },
+  {
+    "title": "Spring",
+    "category": "movies",
+    "description": "Cortometraje animado de fantasía (2019).",
+    "type": "media",
+    "urls": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm"
+    ],
+    "year": "2019",
+    "credit": "© Andy Goralczyk / Blender Foundation · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm · sin modificaciones"
+  },
+  {
+    "title": "Tears of Steel",
+    "category": "movies",
+    "description": "Cortometraje de ciencia ficción (2012).",
+    "type": "media",
+    "urls": [
+      "https://media.xiph.org/tearsofsteel/tears_of_steel_1080p.webm",
+      "https://upload.wikimedia.org/wikipedia/commons/c/cb/Tears_of_Steel_1080p.webm"
+    ],
+    "year": "2012",
+    "credit": "© Blender Foundation · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm · sin modificaciones"
   }
 ]
