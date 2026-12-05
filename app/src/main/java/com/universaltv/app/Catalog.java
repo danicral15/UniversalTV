@@ -46,17 +46,17 @@ final class Catalog {
     }
     static int titleComma(String line){boolean quoted=false;for(int i=0;i<line.length();i++){char c=line.charAt(i);if(c=='"')quoted=!quoted;else if(c==','&&!quoted)return i;}return -1;}
     static List<Entry> parseM3u(String raw,String category,String base){
-        List<Entry> out=new ArrayList<>();String name=null, channelId="", logo="";
+        List<Entry> out=new ArrayList<>();String name=null, channelId="", logo="",group="",country="";
         if(!raw.trim().replace("\uFEFF","").startsWith("#EXTM3U"))return out;
         if(raw.contains("#EXT-X-TARGETDURATION")||raw.contains("#EXT-X-STREAM-INF")||raw.contains("#EXT-X-MEDIA-SEQUENCE")||raw.contains("#EXT-X-VERSION")){
             if(valid(base))out.add(new Entry("Transmisión HLS",category,"Fuente importada","media",Collections.singletonList(base)));return out;
         }
         for(String l:raw.split("\\r?\\n")){String s=l.trim().replace("\uFEFF","");if(s.isEmpty())continue;
-            if(s.startsWith("#EXTINF:")){int c=titleComma(s);name=c>=0?s.substring(c+1).trim():null;channelId=attribute(s,"tvg-id");logo=attribute(s,"tvg-logo");continue;}
+            if(s.startsWith("#EXTINF:")){int c=titleComma(s);name=c>=0?s.substring(c+1).trim():null;channelId=attribute(s,"tvg-id");logo=attribute(s,"tvg-logo");group=attribute(s,"group-title");country=attribute(s,"tvg-country");continue;}
             if(s.startsWith("#"))continue;
             if(s.matches(".*\\s.*")||s.startsWith("<")){name=null;continue;}
             String url=s;try{if(base!=null&&!base.isEmpty())url=URI.create(base).resolve(s).toString();}catch(Exception ignored){}
-            if(valid(url)){out.add(new Entry(name==null||name.isEmpty()?"Fuente "+(out.size()+1):name,category,"Lista importada","media",Collections.singletonList(url),channelId.isEmpty()?"":category+"|tvg:"+channelId,logo,"","",""));}name=null;channelId="";logo="";
+            if(valid(url)){out.add(new Entry(name==null||name.isEmpty()?"Fuente "+(out.size()+1):name,category,"Lista importada"+(group.isEmpty()?"":" · "+group)+(country.isEmpty()?"":" · "+country),"media",Collections.singletonList(url),channelId.isEmpty()?"":category+"|tvg:"+channelId,logo,"", (group.isEmpty()?"":"group:"+group.replace(" ","_"))+" "+(country.isEmpty()?"":"country:"+country),""));}name=null;channelId="";logo="";group="";country="";
         }return out;
     }
     static String attribute(String s,String name){java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?:^|\\s)"+name+"=\"([^\"]*)\"").matcher(s);return m.find()?m.group(1):"";}
