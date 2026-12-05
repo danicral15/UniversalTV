@@ -515,5 +515,52 @@
     "terms": "No code license established; executable CloudStream plugin not supported",
     "checked": "2026-12-05",
     "enabled": false
+  },
+  {
+    "id": "cb-providers-reference",
+    "name": "CB Providers — evaluación",
+    "url": "https://github.com/SA7ANI/cb-providers",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series",
+      "anime"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Referencia experimental; 24 proveedores declarados por el proyecto, no verificados",
+    "playback": "No instalado; sin ejecución de complementos ni fuentes audiovisuales",
+    "provenance": "https://github.com/SA7ANI/cb-providers",
+    "terms": "GPL-3.0 para el código; derechos audiovisuales no establecidos",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "streamprovider-reference",
+    "name": "StreamProvider — evaluación",
+    "url": "https://github.com/byteful/StreamProvider",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Referencia experimental; API HLS descrita, funcionamiento no verificado",
+    "playback": "No conectado; no consulta enlaces de reproducción",
+    "provenance": "https://github.com/byteful/StreamProvider",
+    "terms": "Licencia del código y derechos audiovisuales no establecidos",
+    "checked": "2026-12-05",
+    "enabled": false
   }
 ]
