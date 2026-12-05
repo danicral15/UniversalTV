@@ -27,7 +27,7 @@ final class Catalog {
             Entry base=old.type.equals("metadata")?e:old;
             List<String> urls=new ArrayList<>(base.urls);
             Entry other=base==old?e:old;
-            if(base.type.equals(other.type))for(String u:other.urls)if(urls.size()<8&&!urls.contains(u))urls.add(u);
+            if(base.type.equals(other.type))for(String u:other.urls)if(!urls.contains(u))urls.add(u);
             out.put(id,new Entry(base.title,base.category,base.description.isEmpty()?other.description:base.description,base.type,urls,id,base.poster.isEmpty()?other.poster:base.poster,base.year.isEmpty()?other.year:base.year,base.aliases+" "+other.aliases,base.credit.isEmpty()?other.credit:base.credit));
         }return new ArrayList<>(out.values());
     }
@@ -39,7 +39,7 @@ final class Catalog {
             String title=o.optString("title","").trim(), cat=o.optString("category","tv"), type=o.optString("type","media");
             if(title.isEmpty()||!CATEGORIES.contains(cat)||!(type.equals("media")||type.equals("web")||type.equals("metadata")))continue;
             JSONArray u=o.optJSONArray("urls");List<String> urls=new ArrayList<>();
-            if(u!=null)for(int j=0;j<u.length()&&urls.size()<8;j++){String s=u.optString(j).trim();if(valid(s)&&!urls.contains(s))urls.add(s);}
+            if(u!=null)for(int j=0;j<u.length();j++){String s=u.optString(j).trim();if(valid(s)&&!urls.contains(s))urls.add(s);}
             if(type.equals("metadata"))urls.clear();
             if(!urls.isEmpty()||type.equals("metadata"))out.add(new Entry(title,cat,o.optString("description",""),type,urls,o.optString("id",""),o.optString("poster",""),o.optString("year",""),o.optString("aliases",""),o.optString("credit","")));
         }return out;
