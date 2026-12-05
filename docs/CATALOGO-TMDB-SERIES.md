@@ -1,0 +1,3 @@
+# Catálogo de series TMDB
+
+Implementación nativa independiente inspirada en las funciones de catálogo descritas en Guidotss/cuevana (Guivana). El README y la página de series consultados utilizan TMDB para tendencias y fichas. No se incorpora código de ese repositorio ni se conecta un extractor. Universal TV consulta series populares y búsqueda de series en español mediante la clave TMDB opcional ya existente. Las fichas conservan ID, título original, fecha, portada y sinopsis; no contienen URL de reproducción. No se añaden fuentes de video comercial. Dos pruebas unitarias nuevas. CI y dispositivo pendientes.

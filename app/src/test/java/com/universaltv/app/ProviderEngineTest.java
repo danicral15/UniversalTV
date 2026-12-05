@@ -28,4 +28,12 @@ public class ProviderEngineTest {
     ProviderEngine.manifest(manifest,"https://example.org/manifest.json",u->{calls.incrementAndGet();return "[]";});
     assertEquals(1,calls.get());
  }
+
+ @Test public void tmdbTelevisionMetadata()throws Exception{
+    List<Catalog.Entry> rows=ProviderEngine.tmdbTv("{\"results\":[{\"id\":123,\"name\":\"Serie de prueba\",\"original_name\":\"Example show\",\"first_air_date\":\"2020-01-01\",\"poster_path\":\"/p.jpg\",\"overview\":\"Sinopsis\",\"url\":\"https://example.org/stream.mp4\"}]}");
+    assertEquals(1,rows.size());Catalog.Entry e=rows.get(0);assertEquals("tmdb:tv:123",e.id());assertEquals("series",e.category);assertEquals("2020",e.year);assertEquals("metadata",e.type);assertTrue(e.urls.isEmpty());assertTrue(e.searchText().contains("example show"));
+ }
+ @Test public void tmdbTelevisionRejectsAdultAndInvalidIds()throws Exception{
+    assertTrue(ProviderEngine.tmdbTv("{\"results\":[{\"id\":123,\"name\":\"Adult\",\"adult\":true},{\"id\":\"bad\",\"name\":\"Bad\"}]}").isEmpty());
+ }
 }
