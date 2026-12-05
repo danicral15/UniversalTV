@@ -1,0 +1,3 @@
+# Ajustes después de la prueba Android
+
+Acceso directo a Series y Anime, plataformas visibles desde Inicio, selección Películas/Series dentro de plataformas, caché de navegación en memoria, contador separado para resultados externos e índice, y etiquetas que distinguen fuente declarada de vídeo verificado. Ante ausencia de fuente, se ofrece una guía externa de disponibilidad en Colombia (JustWatch); no equivale a reproducción integrada. Los catálogos en inglés dependen del proveedor y no se traducen automáticamente. La navegación en memoria se limpia cuando cambian los proveedores. Pruebas de compilación y dispositivo pendientes.
