@@ -41,5 +41,8 @@ public class NativeNavigationTest {
     @Test public void episodeUsesNative()throws Exception{check("series",false,false);}
     @Test public void channelUsesNative()throws Exception{check("tv",false,false);}
     @Test public void externalRequiresExplicitAction()throws Exception{check("football",true,false);}
+    @Test public void animeFixtureUsesNative()throws Exception{check("anime",false,false);}
+    @Test public void sportFixtureUsesNative()throws Exception{check("sports",false,false);}
+    @Test public void novelaFixtureUsesNative()throws Exception{check("novelas",false,false);}
     @Test public void failedSourceUsesAlternative()throws Exception{check("movies",false,true);}
 }
