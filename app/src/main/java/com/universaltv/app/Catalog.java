@@ -34,7 +34,7 @@ final class Catalog {
     static boolean valid(String s){try{URI u=URI.create(s);return "https".equalsIgnoreCase(u.getScheme()) && u.getHost()!=null && u.getUserInfo()==null;}catch(Exception e){return false;}}
     static List<Entry> parseJson(String raw) throws JSONException {
         JSONArray a=new JSONArray(raw); List<Entry> out=new ArrayList<>();
-        for(int i=0;i<a.length()&&out.size()<1500;i++){
+        for(int i=0;i<a.length();i++){
             JSONObject o=a.optJSONObject(i);if(o==null)continue;
             String title=o.optString("title","").trim(), cat=o.optString("category","tv"), type=o.optString("type","media");
             if(title.isEmpty()||!CATEGORIES.contains(cat)||!(type.equals("media")||type.equals("web")||type.equals("metadata")))continue;
@@ -56,7 +56,7 @@ final class Catalog {
             if(s.startsWith("#"))continue;
             if(s.matches(".*\\s.*")||s.startsWith("<")){name=null;continue;}
             String url=s;try{if(base!=null&&!base.isEmpty())url=URI.create(base).resolve(s).toString();}catch(Exception ignored){}
-            if(valid(url)){out.add(new Entry(name==null||name.isEmpty()?"Fuente "+(out.size()+1):name,category,"Lista importada","media",Collections.singletonList(url),channelId.isEmpty()?"":category+"|tvg:"+channelId,logo,"","",""));if(out.size()>=1500)break;}name=null;channelId="";logo="";
+            if(valid(url)){out.add(new Entry(name==null||name.isEmpty()?"Fuente "+(out.size()+1):name,category,"Lista importada","media",Collections.singletonList(url),channelId.isEmpty()?"":category+"|tvg:"+channelId,logo,"","",""));}name=null;channelId="";logo="";
         }return out;
     }
     static String attribute(String s,String name){java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?:^|\\s)"+name+"=\"([^\"]*)\"").matcher(s);return m.find()?m.group(1):"";}
