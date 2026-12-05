@@ -1,0 +1,3 @@
+# Importación masiva
+
+Servidores → Importación masiva. Permite pegar texto M3U o enlaces directos, o importar varias listas remotas HTTPS en una sola operación. Las URLs sin formato M3U y las listas remotas se limitan a 200 direcciones por lote; el texto M3U admite un bloque de hasta 4 MiB. Se guardan localmente y las listas remotas se actualizan desde el mecanismo existente. Las direcciones directas se consultan cuando se reproduce el canal, no se conectan todos los streams simultáneamente. HTTP de prueba solo para localhost y 127.0.0.1, sin credenciales ni parámetros. El resto de Internet y las APIs continúan con HTTPS. No se precarga el documento anterior ni se usan sus credenciales. Pruebas de CI pendientes.

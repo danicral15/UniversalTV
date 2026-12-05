@@ -60,7 +60,7 @@ final class StreamResolver {
     }
     static List<Candidate> local(Catalog.Entry e,Collection<Catalog.Entry> entries){
         List<Candidate> out=new ArrayList<>();
-        for(Catalog.Entry x:entries)if(matches(e,x)&&x.type.equals("media"))for(String u:x.urls)if(Catalog.valid(u))out.add(new Candidate(u,"Catálogo", ""));
+        for(Catalog.Entry x:entries)if(matches(e,x)&&x.type.equals("media"))for(String u:x.urls)if(Catalog.validMedia(u))out.add(new Candidate(u,"Catálogo", ""));
         return out;
     }
     static List<Candidate> rank(Collection<Candidate> input,Map<String,Integer> failures,int maxHeight,boolean spanish){

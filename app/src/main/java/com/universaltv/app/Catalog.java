@@ -32,6 +32,8 @@ final class Catalog {
         }return new ArrayList<>(out.values());
     }
     static boolean valid(String s){try{URI u=URI.create(s);return "https".equalsIgnoreCase(u.getScheme()) && u.getHost()!=null && u.getUserInfo()==null;}catch(Exception e){return false;}}
+    // Cleartext is restricted to the local development server; provider APIs stay HTTPS.
+    static boolean validMedia(String s){if(valid(s))return true;try{URI u=URI.create(s);return "http".equalsIgnoreCase(u.getScheme())&&("localhost".equalsIgnoreCase(u.getHost())||"127.0.0.1".equals(u.getHost()))&&u.getUserInfo()==null&&u.getRawQuery()==null&&u.getRawFragment()==null;}catch(Exception e){return false;}}
     static List<Entry> parseJson(String raw) throws JSONException {
         JSONArray a=new JSONArray(raw); List<Entry> out=new ArrayList<>();
         for(int i=0;i<a.length();i++){
@@ -39,7 +41,7 @@ final class Catalog {
             String title=o.optString("title","").trim(), cat=o.optString("category","tv"), type=o.optString("type","media");
             if(title.isEmpty()||!CATEGORIES.contains(cat)||!(type.equals("media")||type.equals("web")||type.equals("metadata")))continue;
             JSONArray u=o.optJSONArray("urls");List<String> urls=new ArrayList<>();
-            if(u!=null)for(int j=0;j<u.length();j++){String s=u.optString(j).trim();if(valid(s)&&!urls.contains(s))urls.add(s);}
+            if(u!=null)for(int j=0;j<u.length();j++){String s=u.optString(j).trim();if((type.equals("media")?validMedia(s):valid(s))&&!urls.contains(s))urls.add(s);}
             if(type.equals("metadata"))urls.clear();
             if(!urls.isEmpty()||type.equals("metadata"))out.add(new Entry(title,cat,o.optString("description",""),type,urls,o.optString("id",""),o.optString("poster",""),o.optString("year",""),o.optString("aliases",""),o.optString("credit","")));
         }return out;
@@ -49,14 +51,14 @@ final class Catalog {
         List<Entry> out=new ArrayList<>();String name=null, channelId="", logo="",group="",country="";
         if(!raw.trim().replace("\uFEFF","").startsWith("#EXTM3U"))return out;
         if(raw.contains("#EXT-X-TARGETDURATION")||raw.contains("#EXT-X-STREAM-INF")||raw.contains("#EXT-X-MEDIA-SEQUENCE")||raw.contains("#EXT-X-VERSION")){
-            if(valid(base))out.add(new Entry("Transmisión HLS",category,"Fuente importada","media",Collections.singletonList(base)));return out;
+            if(validMedia(base))out.add(new Entry("Transmisión HLS",category,"Fuente importada","media",Collections.singletonList(base)));return out;
         }
         for(String l:raw.split("\\r?\\n")){String s=l.trim().replace("\uFEFF","");if(s.isEmpty())continue;
             if(s.startsWith("#EXTINF:")){int c=titleComma(s);name=c>=0?s.substring(c+1).trim():null;channelId=attribute(s,"tvg-id");logo=attribute(s,"tvg-logo");group=attribute(s,"group-title");country=attribute(s,"tvg-country");continue;}
             if(s.startsWith("#"))continue;
             if(s.matches(".*\\s.*")||s.startsWith("<")){name=null;continue;}
             String url=s;try{if(base!=null&&!base.isEmpty())url=URI.create(base).resolve(s).toString();}catch(Exception ignored){}
-            if(valid(url)){out.add(new Entry(name==null||name.isEmpty()?"Fuente "+(out.size()+1):name,category,"Lista importada"+(group.isEmpty()?"":" · "+group)+(country.isEmpty()?"":" · "+country),"media",Collections.singletonList(url),channelId.isEmpty()?"":category+"|tvg:"+channelId,logo,"", (group.isEmpty()?"":"group:"+group.replace(" ","_"))+" "+(country.isEmpty()?"":"country:"+country),""));}name=null;channelId="";logo="";group="";country="";
+            if(validMedia(url)){out.add(new Entry(name==null||name.isEmpty()?"Fuente "+(out.size()+1):name,category,"Lista importada"+(group.isEmpty()?"":" · "+group)+(country.isEmpty()?"":" · "+country),"media",Collections.singletonList(url),channelId.isEmpty()?"":category+"|tvg:"+channelId,logo,"", (group.isEmpty()?"":"group:"+group.replace(" ","_"))+" "+(country.isEmpty()?"":"country:"+country),""));}name=null;channelId="";logo="";group="";country="";
         }return out;
     }
     static String attribute(String s,String name){java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?:^|\\s)"+name+"=\"([^\"]*)\"").matcher(s);return m.find()?m.group(1):"";}
