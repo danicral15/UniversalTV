@@ -1,0 +1,20 @@
+# Universal TV 1.0.0 — arquitectura y estado verificable
+Base 0.7.1, commit d77bd40af595135d1f621e9823c156c6bfcda9e1. Conserva los adaptadores, Media3, diseño, sincronización y control de acceso existentes. La versión 1.0.0 es una versión experimental, no certificación de todos los objetivos.
+## Evidencia de la base
+Build #10: compilación y unitarias exitosas, Android 10/11 (Spring: ERROR_CODE_IO_BAD_HTTP_STATUS). 14/14 endpoints activos HTTP 200. Registros brutos: biskyt 920, Nexonic CO 40, español 684, VOD películas 3731, VOD series 1012, Radio Browser CO 1000, IPTV regional CO 170, AR 226, CL 223, EC 121, MX 179, PE 222, VE 109, Free-TV México 14. Total 8651 antes de filtros y duplicados; cero comprobaciones de reproducción efectuadas por ese auditor. APK y capturas de esa versión disponibles en Actions. No se declara un total de películas comerciales reproducibles.
+## Cambios
+- SQLite versión 2 con migración no destructiva y FTS4 unicode61; índice por proveedor/categoría y búsqueda de prefijos por tokens, consultas parametrizadas. Se conserva la paginación y la última instantánea válida.
+- SourceAudit: SQLite independiente por hash de URL, GET/HTTP, tiempo de inspección, tipo, éxito histórico de reproducción, fallos, altura e idioma observado en Media3. La latencia no es RTT puro. Verificación de vídeo exige fotogramas y avance, no simplemente HTTP 200. El audio sin vídeo todavía no se certifica por ese criterio. No se guarda URL sin hash en la tabla de auditoría. Muestreo manual de hasta 12 fuentes y periódico opcional cada 30 min mientras la app está activa; no es un auditor exhaustivo ni un servicio persistente WorkManager. La clasificación histórica por fallos en sesión se conserva; las mediciones persistidas no se usan aún para rank global.
+- Ficha cinematográfica a pantalla completa con portada, botones de reproducción y favoritos, estado y atribución. No se abre navegador automáticamente. Diálogos de configuración, episodios y errores todavía usan controles Android.
+- ProviderImportTest consulta las fuentes preconfiguradas y registra cuántas fichas pasa el parser y cuántas tienen candidatos, no las presenta como reproducidas. Se conserva la prueba Spring fallida para no ocultar evidencia.
+## Capacidad
+Prueba local ejecutada en SQLite de escritorio, 210000 registros sintéticos (100000 películas, 20000 series, 20000 anime, 20000 canales, 50000 radio), 300 proveedores simulados, 6.104 s inserción, 9.15 ms búsqueda de prefijos, 1 resultado esperado, 122.42 ms página final de 40, 47435776 bytes. No equivale a Android, almacenamiento real, imágenes, red, cientos de proveedores simultáneos o rendimiento en TV. tools/capacity_test.py reproduce el benchmark; se ejecutará como trabajo independiente de CI.
+## Contrato de integración
+Los 24 registros de la base (14 activos) se conservan. Stremio HTTP catalog/meta/stream, PeerTube REST, M3U/M3U8, JSON, XMLTV, HLS/DASH/MP4 y Media3 siguen disponibles con el alcance documentado. TMDB/Jikan/TVmaze/TheSportsDB son metadatos. La premisa hipotética de permiso no aporta una interfaz, documentación ni credenciales reales de un proveedor; no se inventan. No se añade acceso a catálogos comerciales de Cuevana, Gnula, AnimeFLV, Fútbol Libre ni servidores privados de Hydra. Jellyfin autenticado, GraphQL genérico, backend opcional, programación deportiva con derechos, novelas/repeticiones como categorías propias, recomendaciones personalizadas, auditoría de audio y pruebas de escala Android siguen pendientes. No se elude autenticación, DRM o controles de acceso.
+## Entrega
+Actions compila APK debug, ejecuta unitarias, prueba emulador, guarda capturas, auditoría de catálogos, FFmpeg y benchmark. Los resultados de 1.0.0 aún requieren verificación. La APK debug no es una release comercial firmada de forma estable. Los artefactos se descargan desde Actions con cuenta autorizada.
+## Documentación de interfaces
+https://stremio.github.io/stremio-addon-sdk/protocol.html
+https://developer.android.com/reference/androidx/media3/common/Player
+https://developer.android.com/media/media3/exoplayer/track-selection
+https://docs.joinpeertube.org/api-rest-reference.html
