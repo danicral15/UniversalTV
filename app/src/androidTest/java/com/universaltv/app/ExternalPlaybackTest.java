@@ -20,6 +20,8 @@ public class ExternalPlaybackTest {
     @Test public void hlsApple() throws Exception { play("https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"); }
     @Test public void mp4Google() throws Exception { play("https://storage.googleapis.com/exoplayer-test-media-1/gen-3/screens/dash-vod-single-segment/video-avc-baseline-480.mp4"); }
     @Test public void dashIF() throws Exception { play("https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd"); }
+    @Test public void dashVod() throws Exception { play("https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd"); }
+    @Test public void bigBuckBunnyFilm() throws Exception { play("https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"); }
     private void play(String url) throws Exception {
         android.app.Instrumentation inst=InstrumentationRegistry.getInstrumentation();
         Intent intent=new Intent(inst.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -47,6 +49,7 @@ public class ExternalPlaybackTest {
             inst.runOnMainSync(()->pos[1]=ref.get().getCurrentPosition());
             assertNull("Media3: "+error.get(),error.get());
             assertTrue("Sin avance de reproducción: "+pos[0]+" -> "+pos[1],pos[1]-pos[0]>=500);
+            android.util.Log.i("UniversalTVTest","FIRST_FRAME_OK progress_ms="+(pos[1]-pos[0])+" "+url);
         }finally{inst.runOnMainSync(()->{if(ref.get()!=null)ref.get().release();activity.finish();});}
     }
 }
