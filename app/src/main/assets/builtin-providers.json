@@ -1586,5 +1586,1730 @@
     "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
+  },
+  {
+    "id": "user-screenshot-001",
+    "name": "TV latina · VVARIADOS",
+    "url": "https://bit.ly/VVARIADOS",
+    "originalUrl": "http://bit.ly/VVARIADOS",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-002",
+    "name": "TV latina · PremiUM",
+    "url": "https://bit.ly/PremiUM",
+    "originalUrl": "http://bit.ly/PremiUM",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-003",
+    "name": "TV latina · ListAlterna",
+    "url": "https://bit.ly/ListAlterna",
+    "originalUrl": "http://bit.ly/ListAlterna",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-004",
+    "name": "TV latina · M3UAlterna",
+    "url": "https://bit.ly/M3UAlterna",
+    "originalUrl": "http://bit.ly/M3UAlterna",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-005",
+    "name": "TV latina · Lista-SD",
+    "url": "https://bit.ly/Lista-SD",
+    "originalUrl": "http://bit.ly/Lista-SD",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-006",
+    "name": "TV latina · LatinosM3Uu",
+    "url": "https://bit.ly/LatinosM3Uu",
+    "originalUrl": "http://bit.ly/LatinosM3Uu",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-007",
+    "name": "TV latina · Latin0Ss",
+    "url": "https://bit.ly/Latin0Ss",
+    "originalUrl": "http://bit.ly/Latin0Ss",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-008",
+    "name": "TV latina · TV-Latin0s",
+    "url": "https://bit.ly/TV-Latin0s",
+    "originalUrl": "http://bit.ly/TV-Latin0s",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-009",
+    "name": "TV latina · Stable-M3U",
+    "url": "https://bit.ly/Stable-M3U",
+    "originalUrl": "http://bit.ly/Stable-M3U",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-010",
+    "name": "TV latina · LatiN0s",
+    "url": "https://bit.ly/LatiN0s",
+    "originalUrl": "http://bit.ly/LatiN0s",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-011",
+    "name": "TV latina · IPTVMundial",
+    "url": "https://bit.ly/IPTVMundial",
+    "originalUrl": "http://bit.ly/IPTVMundial",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-012",
+    "name": "TV latina · M3UChille",
+    "url": "https://bit.ly/M3UChille",
+    "originalUrl": "http://bit.ly/M3UChille",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-013",
+    "name": "Películas y series · PELISSM3U",
+    "url": "https://bit.ly/PELISSM3U",
+    "originalUrl": "http://bit.ly/PELISSM3U",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-014",
+    "name": "Películas y series · PelisHDAlterna",
+    "url": "https://bit.ly/PelisHDAlterna",
+    "originalUrl": "http://bit.ly/PelisHDAlterna",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-015",
+    "name": "Películas y series · TVFilms",
+    "url": "https://bit.ly/TVFilms",
+    "originalUrl": "http://bit.ly/TVFilms",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-016",
+    "name": "Películas y series · Pelis-IPTv",
+    "url": "https://bit.ly/Pelis-IPTv",
+    "originalUrl": "http://bit.ly/Pelis-IPTv",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-017",
+    "name": "Películas y series · tvypelism3u",
+    "url": "https://bit.ly/tvypelism3u",
+    "originalUrl": "http://bit.ly/tvypelism3u",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-018",
+    "name": "Películas y series · Films-FULL",
+    "url": "https://bit.ly/Films-FULL",
+    "originalUrl": "http://bit.ly/Films-FULL",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-019",
+    "name": "Películas y series · PelixFULL",
+    "url": "https://bit.ly/PelixFULL",
+    "originalUrl": "http://bit.ly/PelixFULL",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-020",
+    "name": "Películas y series · CIN3FLiX",
+    "url": "https://bit.ly/CIN3FLiX",
+    "originalUrl": "http://bit.ly/CIN3FLiX",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-021",
+    "name": "Documentales · _documentales",
+    "url": "https://bit.ly/_documentales",
+    "originalUrl": "http://bit.ly/_documentales",
+    "type": "m3u",
+    "categories": [
+      "documentaries"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-022",
+    "name": "Anime · _ANIME",
+    "url": "https://bit.ly/_ANIME",
+    "originalUrl": "http://bit.ly/_ANIME",
+    "type": "m3u",
+    "categories": [
+      "anime"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-023",
+    "name": "Deportes · _DEPORTES",
+    "url": "https://bit.ly/_DEPORTES",
+    "originalUrl": "http://bit.ly/_DEPORTES",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-024",
+    "name": "Televisión variada · USA-_TV",
+    "url": "https://bit.ly/USA-_TV",
+    "originalUrl": "http://bit.ly/USA-_TV",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-025",
+    "name": "Televisión variada · la_mejor",
+    "url": "https://bit.ly/la_mejor",
+    "originalUrl": "http://bit.ly/la_mejor",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-026",
+    "name": "Televisión variada · _Latinotv",
+    "url": "https://bit.ly/_Latinotv",
+    "originalUrl": "http://bit.ly/_Latinotv",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-027",
+    "name": "Televisión variada · variada_tv2",
+    "url": "https://bit.ly/variada_tv2",
+    "originalUrl": "http://bit.ly/variada_tv2",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-028",
+    "name": "Televisión variada · _TVVARIADA",
+    "url": "https://bit.ly/_TVVARIADA",
+    "originalUrl": "http://bit.ly/_TVVARIADA",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-029",
+    "name": "Televisión variada · _TVMEX",
+    "url": "https://bit.ly/_TVMEX",
+    "originalUrl": "http://bit.ly/_TVMEX",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-030",
+    "name": "Televisión variada · Argentina_tv",
+    "url": "https://bit.ly/Argentina_tv",
+    "originalUrl": "http://bit.ly/Argentina_tv",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-031",
+    "name": "Televisión variada · _latinovariado",
+    "url": "https://bit.ly/_latinovariado",
+    "originalUrl": "http://bit.ly/_latinovariado",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-032",
+    "name": "Televisión variada · 2EGeqSL",
+    "url": "https://bit.ly/2EGeqSL",
+    "originalUrl": "http://bit.ly/2EGeqSL",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-033",
+    "name": "Televisión variada · 2rM6M0P",
+    "url": "https://bit.ly/2rM6M0P",
+    "originalUrl": "http://bit.ly/2rM6M0P",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-034",
+    "name": "Televisión variada · 2A9G6vi",
+    "url": "https://bit.ly/2A9G6vi",
+    "originalUrl": "http://bit.ly/2A9G6vi",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-035",
+    "name": "Televisión variada · 2EzQGPb",
+    "url": "https://bit.ly/2EzQGPb",
+    "originalUrl": "http://bit.ly/2EzQGPb",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-036",
+    "name": "Televisión variada · 2PRcVCb",
+    "url": "https://bit.ly/2PRcVCb",
+    "originalUrl": "http://bit.ly/2PRcVCb",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-037",
+    "name": "Televisión variada · 2rOcCXw",
+    "url": "https://bit.ly/2rOcCXw",
+    "originalUrl": "http://bit.ly/2rOcCXw",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-038",
+    "name": "Televisión variada · 2rOQYdG",
+    "url": "https://bit.ly/2rOQYdG",
+    "originalUrl": "http://bit.ly/2rOQYdG",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-039",
+    "name": "Televisión variada · _tv_argentina",
+    "url": "https://bit.ly/_tv_argentina",
+    "originalUrl": "http://bit.ly/_tv_argentina",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-040",
+    "name": "Televisión variada · 2GxhlyW",
+    "url": "https://bit.ly/2GxhlyW",
+    "originalUrl": "http://bit.ly/2GxhlyW",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-041",
+    "name": "Televisión variada · 2CqZc9T",
+    "url": "https://bit.ly/2CqZc9T",
+    "originalUrl": "http://bit.ly/2CqZc9T",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-042",
+    "name": "Televisión variada · 2LyOYPT",
+    "url": "https://bit.ly/2LyOYPT",
+    "originalUrl": "http://bit.ly/2LyOYPT",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-043",
+    "name": "Televisión variada · 2R7CBiF",
+    "url": "https://bit.ly/2R7CBiF",
+    "originalUrl": "http://bit.ly/2R7CBiF",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-044",
+    "name": "Televisión variada · 2R7wk6z",
+    "url": "https://bit.ly/2R7wk6z",
+    "originalUrl": "http://bit.ly/2R7wk6z",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-045",
+    "name": "Televisión variada · 2BsaGjI",
+    "url": "https://bit.ly/2BsaGjI",
+    "originalUrl": "http://bit.ly/2BsaGjI",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-046",
+    "name": "Televisión variada · 2SbGwbz",
+    "url": "https://bit.ly/2SbGwbz",
+    "originalUrl": "http://bit.ly/2SbGwbz",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-047",
+    "name": "Películas · _peliculas",
+    "url": "https://bit.ly/_peliculas",
+    "originalUrl": "http://bit.ly/_peliculas",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-048",
+    "name": "Películas · FilmesdeTerror1",
+    "url": "https://bit.ly/FilmesdeTerror1",
+    "originalUrl": "http://bit.ly/FilmesdeTerror1",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-049",
+    "name": "Películas · apexiptvfilmes",
+    "url": "https://bit.ly/apexiptvfilmes",
+    "originalUrl": "http://bit.ly/apexiptvfilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-050",
+    "name": "Películas · box",
+    "url": "https://staniptv.com/box",
+    "originalUrl": "http://staniptv.com/box",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-051",
+    "name": "Películas · JhonAndradefilmes",
+    "url": "https://bit.do/JhonAndradefilmes",
+    "originalUrl": "http://bit.do/JhonAndradefilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-052",
+    "name": "Películas · novalistafilmes",
+    "url": "https://bit.ly/novalistafilmes",
+    "originalUrl": "http://bit.ly/novalistafilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-053",
+    "name": "Películas · AdanubioFilmes",
+    "url": "https://bit.ly/AdanubioFilmes",
+    "originalUrl": "http://bit.ly/AdanubioFilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-054",
+    "name": "Películas · SANDROFILMES",
+    "url": "https://bit.ly/SANDROFILMES",
+    "originalUrl": "http://bit.ly/SANDROFILMES",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-055",
+    "name": "Películas · Camillof",
+    "url": "https://bit.ly/Camillof",
+    "originalUrl": "http://bit.ly/Camillof",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-056",
+    "name": "Películas · CR-FILMES",
+    "url": "https://bit.ly/CR-FILMES",
+    "originalUrl": "http://bit.ly/CR-FILMES",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-057",
+    "name": "Películas · AllLancamentos2017",
+    "url": "https://bit.ly/AllLancamentos2017",
+    "originalUrl": "http://bit.ly/AllLancamentos2017",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-058",
+    "name": "Películas · AllLancamentos",
+    "url": "https://bit.ly/AllLancamentos",
+    "originalUrl": "http://bit.ly/AllLancamentos",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-059",
+    "name": "Películas · AllMaisFilmes1",
+    "url": "https://bit.ly/AllMaisFilmes1",
+    "originalUrl": "http://bit.ly/AllMaisFilmes1",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-060",
+    "name": "Películas · AllMaisFilmes",
+    "url": "https://bit.ly/AllMaisFilmes",
+    "originalUrl": "http://bit.ly/AllMaisFilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-061",
+    "name": "Películas · SuperLista2017",
+    "url": "https://bit.ly/SuperLista2017",
+    "originalUrl": "http://bit.ly/SuperLista2017",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-062",
+    "name": "Películas · noob-br-filmes",
+    "url": "https://bit.ly/noob-br-filmes",
+    "originalUrl": "http://bit.ly/noob-br-filmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-063",
+    "name": "Películas · DiarLima-FILMES",
+    "url": "https://bit.ly/DiarLima-FILMES",
+    "originalUrl": "http://bit.ly/DiarLima-FILMES",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-064",
+    "name": "Películas · Filmes-StreamTorrent-RC",
+    "url": "https://bit.ly/Filmes-StreamTorrent-RC",
+    "originalUrl": "http://bit.ly/Filmes-StreamTorrent-RC",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-065",
+    "name": "Películas · filmes-sd",
+    "url": "https://bit.ly/filmes-sd",
+    "originalUrl": "http://bit.ly/filmes-sd",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-066",
+    "name": "Películas · jorgedejorge_onfilmes",
+    "url": "https://bit.ly/jorgedejorge_onfilmes",
+    "originalUrl": "http://bit.ly/jorgedejorge_onfilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-067",
+    "name": "Películas · RodrigouFilmes",
+    "url": "https://bit.ly/RodrigouFilmes",
+    "originalUrl": "http://bit.ly/RodrigouFilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-068",
+    "name": "Películas · JuniorFilmes",
+    "url": "https://bit.ly/JuniorFilmes",
+    "originalUrl": "http://bit.ly/JuniorFilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-069",
+    "name": "Películas · updownfilmes",
+    "url": "https://bit.ly/updownfilmes",
+    "originalUrl": "http://bit.ly/updownfilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-070",
+    "name": "Películas · jorgedejorge_maisfilmes",
+    "url": "https://bit.ly/jorgedejorge_maisfilmes",
+    "originalUrl": "http://bit.ly/jorgedejorge_maisfilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-071",
+    "name": "Películas · luafilmes",
+    "url": "https://bit.ly/luafilmes",
+    "originalUrl": "http://bit.ly/luafilmes",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-072",
+    "name": "Películas · FilmesT",
+    "url": "https://j.mp/FilmesT",
+    "originalUrl": "http://j.mp/FilmesT",
+    "type": "m3u",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-073",
+    "name": "Series y novelas · SeriesJapao",
+    "url": "https://bit.ly/SeriesJapao",
+    "originalUrl": "http://bit.ly/SeriesJapao",
+    "type": "m3u",
+    "categories": [
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-074",
+    "name": "Series y novelas · filmes",
+    "url": "https://staniptv.com/filmes",
+    "originalUrl": "http://staniptv.com/filmes",
+    "type": "m3u",
+    "categories": [
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-screenshot-075",
+    "name": "Series y novelas · novelas-sd",
+    "url": "https://bit.ly/novelas-sd",
+    "originalUrl": "http://bit.ly/novelas-sd",
+    "type": "m3u",
+    "categories": [
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Enlace aportado por el usuario; disponibilidad sin comprobar",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Capturas aportadas por el usuario",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
   }
 ]
