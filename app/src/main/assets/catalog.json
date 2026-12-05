@@ -20,7 +20,7 @@
   {
     "title": "Big Buck Bunny",
     "category": "movies",
-    "description": "Cortometraje abierto · DASH bajo demanda.",
+    "description": "Cortometraje abierto. Fuentes DASH y HLS de demostración.",
     "type": "media",
     "urls": [
       "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd"
@@ -33,11 +33,12 @@
   {
     "title": "Sintel",
     "category": "movies",
-    "description": "Cortometraje abierto. La fuente inicial devolvió HTTP 403; pendiente de fuente alternativa.",
+    "description": "Cortometraje de fantasía de Blender Foundation. Consulta el complemento de cine abierto para encontrar vídeo DASH.",
     "type": "metadata",
     "urls": [],
     "credit": "© Blender Foundation · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm · sin modificaciones",
-    "year": "2010"
+    "year": "2010",
+    "id": "imdb:tt1727587"
   },
   {
     "title": "RTVCPlay · series",

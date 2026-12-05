@@ -52,6 +52,7 @@ public class MainActivity extends Activity {
         try{org.json.JSONObject o=new org.json.JSONObject(prefs.getString("subscriptions","{}"));Iterator<String> it=o.keys();while(it.hasNext()){String k=it.next();if(Catalog.valid(k))subscriptions.put(k,o.getString(k));}}catch(Exception ignored){}
         seedPrototypeAddons();
         seedRegionalCatalog();
+        if(!prefs.getBoolean("openFilmAddonSeeded",false)){addonManifests.add(OpenFilmAddon.MANIFEST);storeAddons();prefs.edit().putBoolean("openFilmAddonSeeded",true).apply();}
         showHome();
         handler.postDelayed(periodic,30*60*1000L);
         if(!subscriptions.isEmpty())refresh();syncBuiltins(false);
