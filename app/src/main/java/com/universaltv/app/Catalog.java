@@ -5,7 +5,7 @@ import java.util.*;
 import org.json.*;
 
 final class Catalog {
-    static final List<String> CATEGORIES = Arrays.asList("tv","sports","movies","series","anime","radio","football","documentaries","cartoons");
+    static final List<String> CATEGORIES = Arrays.asList("tv","sports","movies","series","anime","radio","football","documentaries","cartoons","novelas");
     static final class Entry {
         final String title, category, description, type, key, poster, year, aliases, credit;
         final List<String> urls;
