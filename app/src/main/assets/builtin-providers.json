@@ -516,5 +516,712 @@
     "terms": "Licencia del código y derechos audiovisuales no establecidos",
     "checked": "2026-12-05",
     "enabled": false
+  },
+  {
+    "id": "mametchi-telechancho",
+    "name": "Telechancho Infinity",
+    "url": "https://telechancho.github.io/telechancho-iptv/telechancho-infinity.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-ar",
+    "name": "M3U.CL Argentina",
+    "url": "https://www.m3u.cl/lista/AR.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "AR"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-bo",
+    "name": "M3U.CL Bolivia",
+    "url": "https://www.m3u.cl/lista/BO.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "BO"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-br",
+    "name": "M3U.CL Brasil",
+    "url": "https://www.m3u.cl/lista/BR.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "BR"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-cl",
+    "name": "M3U.CL Chile",
+    "url": "https://www.m3u.cl/lista/CL.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "CL"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-co",
+    "name": "M3U.CL Colombia",
+    "url": "https://www.m3u.cl/lista/CO.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "CO"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-ec",
+    "name": "M3U.CL Ecuador",
+    "url": "https://www.m3u.cl/lista/EC.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "EC"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-es",
+    "name": "M3U.CL España",
+    "url": "https://www.m3u.cl/lista/ES.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-mx",
+    "name": "M3U.CL México",
+    "url": "https://www.m3u.cl/lista/MX.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "MX"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-py",
+    "name": "M3U.CL Paraguay",
+    "url": "https://www.m3u.cl/lista/PY.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "PY"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-pe",
+    "name": "M3U.CL Perú",
+    "url": "https://www.m3u.cl/lista/PE.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "PE"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-do",
+    "name": "M3U.CL República Dominicana",
+    "url": "https://www.m3u.cl/lista/DO.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "DO"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-ve",
+    "name": "M3U.CL Venezuela",
+    "url": "https://www.m3u.cl/lista/VE.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "VE"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-musica",
+    "name": "M3U.CL Música",
+    "url": "https://www.m3u.cl/lista/musica.m3u",
+    "type": "reference",
+    "categories": [
+      "tv",
+      "radio"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-m3ucl-religiosos",
+    "name": "M3U.CL Religiosos",
+    "url": "https://www.m3u.cl/lista/religiosos.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-m3ucl-total",
+    "name": "M3U.CL Total",
+    "url": "https://www.m3u.cl/lista/total.m3u",
+    "type": "reference",
+    "categories": [
+      "tv",
+      "radio"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-iptv-org-es",
+    "name": "IPTV-org · Español",
+    "url": "https://iptv-org.github.io/iptv/languages/spa.m3u",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-tdt-tv",
+    "name": "TDTChannels TV",
+    "url": "https://www.tdtchannels.com/lists/tv.m3u8",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-tdt-tv_mpd",
+    "name": "TDTChannels M3U8+MPD",
+    "url": "https://www.tdtchannels.com/lists/tv_mpd.m3u8",
+    "type": "channel-directory",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Listed in supplied README; metadata only, availability unverified",
+    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "mametchi-tdt-radio",
+    "name": "TDTChannels Radio",
+    "url": "https://www.tdtchannels.com/lists/radio.m3u8",
+    "type": "reference",
+    "categories": [
+      "radio"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-tdt-tvradio",
+    "name": "TDTChannels TV+Radio",
+    "url": "https://www.tdtchannels.com/lists/tvradio.m3u8",
+    "type": "reference",
+    "categories": [
+      "tv",
+      "radio"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-tdt-tvradio_mpd",
+    "name": "TDTChannels TV+Radio M3U8+MPD",
+    "url": "https://www.tdtchannels.com/lists/tvradio_mpd.m3u8",
+    "type": "reference",
+    "categories": [
+      "tv",
+      "radio"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-cartoons",
+    "name": "Dibujos animados",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "cartoons"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-ghibli",
+    "name": "Studio Ghibli Latino",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "anime",
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-mario",
+    "name": "Super Mario Bros. La película",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-animal-crossing",
+    "name": "Animal Crossing La película",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-jefe",
+    "name": "Un jefe en pañales",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-peliculas",
+    "name": "Archivo peliculas.m3u",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-pooh",
+    "name": "Archivo Winnie the Pooh (2011)",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-test",
+    "name": "Archivo test.m3u",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-passion",
+    "name": "Passion Wii Streaming",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "mametchi-passion-kids",
+    "name": "Passion Wii Streaming Zona Kids",
+    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "type": "reference",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listed in supplied repository; reference only, not activated",
+    "playback": "No stream import or playback",
+    "provenance": "https://github.com/mametchikitty/Listas-IPTV",
+    "terms": "Individual source permissions and availability not established",
+    "checked": "2026-12-05",
+    "enabled": false
   }
 ]
