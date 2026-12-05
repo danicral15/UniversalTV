@@ -1,0 +1,251 @@
+[
+  {
+    "id": "biskyt",
+    "name": "LegalFreeIPTVPlaylist",
+    "url": "https://biskyt.github.io/legalFreeIPTVplaylist/catalog.json",
+    "type": "legal-json",
+    "categories": [
+      "tv",
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "eng",
+      "spa"
+    ],
+    "refreshHours": 24,
+    "status": "catalog-schema-inspected",
+    "playback": "HTTPS direct candidates; per-item license filter",
+    "provenance": "https://github.com/biskyt/legalFreeIPTVplaylist",
+    "terms": "https://github.com/biskyt/legalFreeIPTVplaylist#sources-and-credits",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "nexonic-co",
+    "name": "Nexonic IPTV Colombia",
+    "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/co.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "CO"
+    ],
+    "languages": [
+      "spa"
+    ],
+    "refreshHours": 24,
+    "status": "documented endpoint pattern; runtime check pending",
+    "playback": "direct candidates",
+    "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
+    "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "nexonic-es",
+    "name": "Nexonic IPTV español",
+    "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/languages/es.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "spa"
+    ],
+    "refreshHours": 24,
+    "status": "documented list; runtime check pending",
+    "playback": "direct candidates",
+    "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
+    "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "radio-co",
+    "name": "Radio Browser Colombia",
+    "url": "https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&countrycode=CO&order=clickcount&reverse=true&limit=1000",
+    "type": "radio-directory",
+    "categories": [
+      "radio"
+    ],
+    "countries": [
+      "CO"
+    ],
+    "languages": [
+      "spa"
+    ],
+    "refreshHours": 24,
+    "status": "documented API; directory only",
+    "playback": "metadata only pending broadcaster permission",
+    "provenance": "https://api.radio-browser.info/",
+    "terms": "https://api.radio-browser.info/",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "iptv-org",
+    "name": "IPTV-org",
+    "url": "https://iptv-org.github.io/iptv/index.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "review required",
+    "playback": "not activated; individual source rights not audited",
+    "provenance": "https://github.com/iptv-org/iptv",
+    "terms": "https://github.com/iptv-org/iptv#legal",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "free-tv",
+    "name": "Free-TV",
+    "url": "https://github.com/Free-TV/IPTV",
+    "type": "reference",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "review required",
+    "playback": "not activated",
+    "provenance": "https://github.com/Free-TV/IPTV",
+    "terms": "https://github.com/Free-TV/IPTV#readme",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "archive",
+    "name": "Internet Archive",
+    "url": "https://archive.org/details/movies",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "individual rights review",
+    "playback": "via reviewed open-license items in biskyt only",
+    "provenance": "https://archive.org/developers/",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "commons",
+    "name": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "documentaries"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "existing adapter and filtered catalog",
+    "playback": "per-file license",
+    "provenance": "https://commons.wikimedia.org/",
+    "terms": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "peertube",
+    "name": "PeerTube",
+    "url": "https://docs.joinpeertube.org/api-rest-reference/api.html",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series",
+      "documentaries"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "adapter requires instance",
+    "playback": "public authorized instance",
+    "provenance": "https://docs.joinpeertube.org/",
+    "terms": "Instance-specific",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "iptv-api",
+    "name": "IPTV-org API",
+    "url": "https://iptv-org.github.io/api/channels.json",
+    "type": "reference",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "metadata schema reviewed",
+    "playback": "none",
+    "provenance": "https://github.com/iptv-org/api",
+    "terms": "https://github.com/iptv-org/api",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "iptv-epg",
+    "name": "IPTV-org EPG",
+    "url": "https://github.com/iptv-org/epg",
+    "type": "reference",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "XMLTV tools reviewed",
+    "playback": "none",
+    "provenance": "https://github.com/iptv-org/epg",
+    "terms": "Guide-specific",
+    "checked": "2026-12-05",
+    "enabled": false
+  }
+]
