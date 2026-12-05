@@ -24,7 +24,7 @@ final class Catalog {
         Map<String,Entry> out=new LinkedHashMap<>();
         for(Entry e:entries){String id=e.id();Entry old=out.get(id);if(old==null){out.put(id,e);continue;}
             if(!old.category.equals(e.category)||(!old.year.isEmpty()&&!e.year.isEmpty()&&!old.year.equals(e.year)))continue;
-            Entry base=old.type.equals("metadata")?e:old;
+            Entry base=(e.type.equals("media")&&!old.type.equals("media"))||(old.type.equals("metadata")&&!e.type.equals("metadata"))?e:old;
             List<String> urls=new ArrayList<>(base.urls);
             Entry other=base==old?e:old;
             if(base.type.equals(other.type))for(String u:other.urls)if(!urls.contains(u))urls.add(u);
