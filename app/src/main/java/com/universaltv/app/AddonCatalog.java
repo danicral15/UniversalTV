@@ -36,15 +36,15 @@ final class AddonCatalog {
         List<String> args=new ArrayList<>();if(search&&!query.isEmpty())args.add("search="+ProviderEngine.enc(query).replace("+","%20"));if(page&&skip>0)args.add("skip="+skip);
         return a.base+"catalog/"+type+"/"+id+(args.isEmpty()?"":"/"+String.join("&",args))+".json";
     }
-    static List<Catalog.Entry> queryOne(String manifest,String section,String term,int skip,StreamResolver.Loader loader)throws Exception{
+    static List<Catalog.Entry> queryOne(String manifest,String section,String term,boolean more,Map<String,Integer> offsets,StreamResolver.Loader loader)throws Exception{
         StreamResolver.Addon a=new StreamResolver.Addon(manifest,loader.get(manifest));List<Catalog.Entry> out=new ArrayList<>();JSONArray catalogs=a.manifest.optJSONArray("catalogs");if(catalogs==null)return out;
-        for(int i=0;i<catalogs.length();i++){JSONObject c=catalogs.optJSONObject(i);if(c==null)continue;String type=c.optString("type");if(!section.equals("all")&&!section.equals(category(type)))continue;String u=catalogUrl(a,c,term,skip);if(u==null)continue;
-            try{List<Catalog.Entry> items=parse(loader.get(u),type,manifest,a.name);out.addAll(items);}catch(Exception ignored){/* a failed catalog does not disable other catalogs */}}
+        for(int i=0;i<catalogs.length();i++){JSONObject c=catalogs.optJSONObject(i);if(c==null)continue;String type=c.optString("type");if(!section.equals("all")&&!section.equals(category(type)))continue;String k=manifest+"|"+type+"|"+c.optString("id");int skip=more?offsets.getOrDefault(k,0):0;if(skip<0||(more&&skip==0))continue;String u=catalogUrl(a,c,term,skip);if(u==null){offsets.put(k,-1);continue;}
+            try{String body=loader.get(u);List<Catalog.Entry> items=parse(body,type,manifest,a.name);JSONArray raw=new JSONObject(body).optJSONArray("metas");int count=raw==null?0:raw.length();offsets.put(k,count==0?-1:skip+count);out.addAll(items);}catch(Exception ignored){/* a failed catalog does not disable other catalogs */}}
         return Catalog.combine(out);
     }
-    static List<Catalog.Entry> query(Collection<String> manifests,String section,String term,int skip,StreamResolver.Loader loader,ExecutorService pool,Map<String,String> status){
+    static List<Catalog.Entry> query(Collection<String> manifests,String section,String term,boolean more,Map<String,Integer> offsets,StreamResolver.Loader loader,ExecutorService pool,Map<String,String> status){
         List<Future<List<Catalog.Entry>>> jobs=new ArrayList<>();
-        for(String u:manifests)jobs.add(pool.submit(()->{try{List<Catalog.Entry> result=queryOne(u,section,term,skip,loader);status.put(u,"Catálogo consultado · "+result.size()+" fichas");return result;}catch(Exception e){status.put(u,"Catálogo: "+e.getClass().getSimpleName());return Collections.emptyList();}}));
+        for(String u:manifests)jobs.add(pool.submit(()->{try{List<Catalog.Entry> result=queryOne(u,section,term,more,offsets,loader);status.put(u,"Catálogo consultado · "+result.size()+" fichas");return result;}catch(Exception e){status.put(u,"Catálogo: "+e.getClass().getSimpleName());return Collections.emptyList();}}));
         List<Catalog.Entry> out=new ArrayList<>();long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(30);
         for(Future<List<Catalog.Entry>> f:jobs)try{out.addAll(f.get(Math.max(1,until-System.nanoTime()),TimeUnit.NANOSECONDS));}catch(Exception e){f.cancel(true);}
         return Catalog.combine(out);
