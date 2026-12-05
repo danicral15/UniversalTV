@@ -71,7 +71,35 @@ final class ProviderEngine implements AutoCloseable {
         if((all||section.equals("radio"))&&!disabled.contains("Radio Browser"))fs.add(submit("Radio Browser",()->radio(get("https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&limit=40&order=clickcount&reverse=true&"+(term.isEmpty()?"countrycode=CO":"name="+enc(term))))));
         List<Catalog.Entry> out=new ArrayList<>();for(Future<List<Catalog.Entry>> f:fs){try{out.addAll(f.get(22,TimeUnit.SECONDS));}catch(TimeoutException e){f.cancel(true);}}return Catalog.combine(out);
     }
-    static List<Catalog.Entry> manifest(String raw,String url,Loader loader)throws Exception{JSONObject o=new JSONObject(raw);if(o.optInt("schema",0)!=1||o.optInt("version",0)<1||!"UniversalTV".equals(value(o,"format"))||value(o,"name").isEmpty()||value(o,"rights").isEmpty())throw new IOException("Manifiesto incompatible o sin declaración de derechos");String target=value(o,"catalog");if(!Catalog.valid(target)||!URI.create(url).getHost().equalsIgnoreCase(URI.create(target).getHost()))throw new IOException("El catálogo debe estar en el mismo dominio HTTPS");return Catalog.parseJson(loader.load(target));}
+    static String catalogTarget(String manifestUrl,String target)throws IOException{
+        if(!Catalog.valid(manifestUrl)||!Catalog.valid(target))throw new IOException("Se requiere HTTPS");
+        URI origin=URI.create(manifestUrl),dest=URI.create(target);
+        int originPort=origin.getPort()==-1?443:origin.getPort(),destPort=dest.getPort()==-1?443:dest.getPort();
+        if(!origin.getHost().equalsIgnoreCase(dest.getHost())||originPort!=destPort||dest.getFragment()!=null)throw new IOException("El catálogo debe estar en el mismo origen HTTPS");
+        return target;
+    }
+    static List<Catalog.Entry> manifest(String raw,String url,Loader loader)throws Exception{
+        JSONObject o=new JSONObject(raw);int schema=o.optInt("schema",0);
+        if((schema!=1&&schema!=2)||o.optInt("version",0)<1||!"UniversalTV".equals(value(o,"format"))||value(o,"name").trim().isEmpty()||value(o,"rights").trim().isEmpty())throw new IOException("Manifiesto incompatible o sin declaración de derechos");
+        Set<String> targets=new LinkedHashSet<>();
+        if(schema==1)targets.add(catalogTarget(url,value(o,"catalog")));
+        else{
+            JSONArray catalogs=o.optJSONArray("catalogs");
+            if(catalogs==null||catalogs.length()<1||catalogs.length()>12)throw new IOException("Se admiten entre 1 y 12 catálogos declarativos");
+            for(int i=0;i<catalogs.length();i++){
+                JSONObject item=catalogs.optJSONObject(i);
+                if(item==null)throw new IOException("Catálogo inválido");
+                targets.add(catalogTarget(url,value(item,"url")));
+            }
+        }
+        List<Catalog.Entry> entries=new ArrayList<>();
+        for(String target:targets){
+            List<Catalog.Entry> page=Catalog.parseJson(loader.load(target));
+            if(entries.size()+page.size()>30000)throw new IOException("Límite de 30.000 fichas por actualización");
+            entries.addAll(page);
+        }
+        return Catalog.combine(entries);
+    }
     interface Loader{String load(String url)throws Exception;}
     boolean probe(String u){HttpURLConnection c=null;try{c=connect(u);c.setRequestMethod("HEAD");int code=c.getResponseCode();if(code==405||code==501)return false;boolean ok=code>=200&&code<300;if(ok)record(u,true);else if(code>=500)record(u,false);return ok;}catch(Exception e){record(u,false);return false;}finally{if(c!=null)c.disconnect();}}
     void record(String url,boolean success){if(success)failures.remove(url);else failures.merge(url,1,Integer::sum);}
