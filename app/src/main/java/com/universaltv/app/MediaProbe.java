@@ -26,6 +26,35 @@ final class MediaProbe {
         if(mime.startsWith("audio/"))return Kind.AUDIO;
         return Kind.UNKNOWN;
     }
+    /** Inspect only the returned manifest, not keys, segments or access controls. */
+    static String manifestInfo(Kind kind, byte[] bytes) {
+        String body=new String(bytes,StandardCharsets.UTF_8).replace("\uFEFF","");
+        if(kind==Kind.HLS) {
+            int variants=0, audio=0, subs=0;
+            boolean segments=false, ended=false, protectedMedia=false;
+            for(String line:body.split("\\r?\\n")) {
+                line=line.trim();
+                if(line.startsWith("#EXT-X-STREAM-INF:"))variants++;
+                if(line.startsWith("#EXT-X-MEDIA:")) {
+                    if(line.matches(".*(?:[:,])TYPE=AUDIO(?:,|$).*"))audio++;
+                    if(line.matches(".*(?:[:,])TYPE=SUBTITLES(?:,|$).*"))subs++;
+                }
+                if(line.startsWith("#EXTINF:")||line.startsWith("#EXT-X-PART:"))segments=true;
+                if(line.equals("#EXT-X-ENDLIST"))ended=true;
+                if(line.startsWith("#EXT-X-KEY:")||line.startsWith("#EXT-X-SESSION-KEY:")) {
+                    if(!line.matches(".*(?:[:,])METHOD=NONE(?:,|$).*"))protectedMedia=true;
+                }
+            }
+            String info=variants>0?"HLS maestro · "+variants+" variantes · "+audio+" pistas de audio declaradas · "+subs+" de subtítulos":segments?(ended?"HLS multimedia · lista finalizada":"HLS multimedia · lista abierta"):"HLS · manifiesto parcial o sin segmentos declarados";
+            return info+(protectedMedia?" · cifrado declarado":"");
+        }
+        if(kind==Kind.DASH) {
+            String info=body.matches("(?is).*<(?:(?:\\w+):)?MPD\\b[^>]*\\btype\\s*=\\s*['\"]dynamic['\"].*")?"DASH dinámico":body.matches("(?is).*<(?:(?:\\w+):)?MPD\\b[^>]*\\btype\\s*=\\s*['\"]static['\"].*")?"DASH estático":"DASH · tipo no confirmado";
+            if(body.matches("(?s).*<(?:(?:\\w+):)?ContentProtection(?:\\s|/|>).*"))info+=" · protección declarada";
+            return info;
+        }
+        return "";
+    }
     static String mime(Kind kind) {
         switch(kind){case HLS:return "application/x-mpegURL";case DASH:return "application/dash+xml";case MP4:return "video/mp4";case WEBM:return "video/webm";default:return null;}
     }
@@ -57,8 +86,10 @@ final class MediaProbe {
             if(code<200||code>=300)return result(Kind.UNKNOWN,code,start,httpReason(code));
             byte[] b=new byte[16384];int n=0;
             try(InputStream in=c.getInputStream()){while(n<b.length){int k=in.read(b,n,b.length-n);if(k<=0)break;n+=k;if((System.nanoTime()-start)>8_000_000_000L)break;}}
-            Kind kind=detect(c.getContentType(),java.util.Arrays.copyOf(b,n));
-            return result(kind,code,start,"Respuesta inspeccionada; reproducción no verificada");
+            byte[] sample=java.util.Arrays.copyOf(b,n);
+            Kind kind=detect(c.getContentType(),sample);
+            String detail=manifestInfo(kind,sample);
+            return result(kind,code,start,(detail.isEmpty()?"":detail+" · ")+"Respuesta inspeccionada; reproducción no verificada");
         } catch(UnknownHostException e){return result(Kind.UNKNOWN,code,start,"DNS: no se pudo resolver el host");}
         catch(SSLException e){return result(Kind.UNKNOWN,code,start,"TLS: conexión segura fallida");}
         catch(SocketTimeoutException e){return result(Kind.UNKNOWN,code,start,"Tiempo de conexión/lectura agotado");}
