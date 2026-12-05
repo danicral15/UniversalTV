@@ -1,0 +1,3 @@
+# Revisión de listado IPTV aportado (7 páginas)
+
+126 registros EXTINF, incluyendo repetidos. No se incorporan URLs de retransmisiones sin autorización comprobable, credenciales embebidas ni se cambia la política HTTPS. Se precargan cinco accesos web oficiales de canales o marcas que aparecen en el documento: TVE, Real Madrid TV, DeporTV, Red Bull TV y Dubai Sports. Son enlaces externos, no fuentes directas de reproducción; pueden tener restricciones de cuenta o territorio. No se incluyen direcciones privadas del PDF en el repositorio. No se modifican las listas preexistentes ni su política de seguridad. Compilación y pruebas en dispositivo pendientes.

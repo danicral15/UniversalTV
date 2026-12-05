@@ -100,5 +100,55 @@
     "year": "2012",
     "credit": "© Blender Foundation · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm · sin modificaciones",
     "id": "imdb:tt2285752"
+  },
+  {
+    "title": "TVE · RTVE Play",
+    "category": "tv",
+    "type": "web",
+    "description": "Acceso oficial al proveedor. Puede requerir cuenta o estar sujeto a restricciones regionales. No es una fuente integrada de vídeo.",
+    "urls": [
+      "https://www.rtve.es/play/videos/directo/"
+    ],
+    "credit": "Portal del titular: https://www.rtve.es/play/videos/directo/"
+  },
+  {
+    "title": "Real Madrid TV · RM Play",
+    "category": "sports",
+    "type": "web",
+    "description": "Acceso oficial al proveedor. Puede requerir cuenta o estar sujeto a restricciones regionales. No es una fuente integrada de vídeo.",
+    "urls": [
+      "https://play.realmadrid.com/"
+    ],
+    "credit": "Portal del titular: https://play.realmadrid.com/"
+  },
+  {
+    "title": "DeporTV · Argentina",
+    "category": "sports",
+    "type": "web",
+    "description": "Acceso oficial al proveedor. Puede requerir cuenta o estar sujeto a restricciones regionales. No es una fuente integrada de vídeo.",
+    "urls": [
+      "https://www.deportv.gob.ar/"
+    ],
+    "credit": "Portal del titular: https://www.deportv.gob.ar/"
+  },
+  {
+    "title": "Red Bull TV",
+    "category": "sports",
+    "type": "web",
+    "description": "Acceso oficial al proveedor. Puede requerir cuenta o estar sujeto a restricciones regionales. No es una fuente integrada de vídeo.",
+    "urls": [
+      "https://www.redbull.com/co-es"
+    ],
+    "credit": "Portal del titular: https://www.redbull.com/co-es"
+  },
+  {
+    "title": "Dubai Sports · Dubai+",
+    "category": "sports",
+    "type": "web",
+    "description": "Acceso oficial al proveedor. Puede requerir cuenta o estar sujeto a restricciones regionales. No es una fuente integrada de vídeo.",
+    "urls": [
+      "https://www.dubaiplus.net/web/epg"
+    ],
+    "credit": "Portal del titular: https://www.dubaiplus.net/web/epg"
   }
 ]
