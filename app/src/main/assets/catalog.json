@@ -25,9 +25,10 @@
     "urls": [
       "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd"
     ],
-    "credit": "© 2008 Blender Foundation / www.bigbuckbunny.org · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+    "credit": "© 2008 Blender Foundation / www.bigbuckbunny.org · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · Póster: https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg · recorte para presentación",
     "year": "2008",
-    "id": "imdb:tt1254207"
+    "id": "imdb:tt1254207",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg"
   },
   {
     "title": "Sintel",
