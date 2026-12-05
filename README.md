@@ -1,11 +1,11 @@
-# Universal TV 0.1.0 — proyecto experimental
-Aplicación Android / Android TV en español, con interfaz oscura. Java 17 y AndroidX Media3. Android 6.0 (API 23) o superior como objetivo mínimo; la compatibilidad efectiva depende del hardware, firmware, códecs y conectividad. No requiere cuenta propia ni servidor central.
+# Universal TV 0.4.0 — proyecto experimental
+Aplicación Android / Android TV en español, con interfaz oscura. Java 17 y AndroidX Media3. Android 7.0 (API 24) o superior como objetivo mínimo; la compatibilidad efectiva depende del hardware, firmware, códecs y conectividad. No requiere cuenta propia ni servidor central.
 
 ## Obtener el APK desde GitHub (sin Android Studio)
 1. Descomprime este ZIP. Crea un repositorio privado en GitHub (puede ser gratuito).
-2. Sube el contenido completo de la carpeta UniversalTV a la raíz del repositorio, incluida la carpeta oculta `.github/workflows`. Si usas Git en un equipo: `git init -b main`, `git add .`, `git commit -m "Universal TV 0.1.0"`, `git remote add origin URL_DE_TU_REPOSITORIO`, `git push -u origin main`.
+2. Sube el contenido completo de la carpeta UniversalTV a la raíz del repositorio, incluida la carpeta oculta `.github/workflows`. Si usas Git en un equipo: `git init -b main`, `git add .`, `git commit -m "Universal TV 0.4.0"`, `git remote add origin URL_DE_TU_REPOSITORIO`, `git push -u origin main`.
 3. En GitHub abre Actions → Compilar Universal TV → Run workflow (o espera el resultado del push). Si Actions está desactivado, habilítalo.
-4. Si el trabajo termina correctamente, abre la ejecución y descarga el artefacto UniversalTV-APK; descomprime ese archivo para obtener UniversalTV-0.1.0-debug.apk.
+4. Si el trabajo termina correctamente, abre la ejecución y descarga el artefacto UniversalTV-APK; descomprime ese archivo para obtener UniversalTV-0.4.0-debug.apk.
 5. En Android instala el APK y concede permiso de instalar aplicaciones desconocidas solo a la aplicación que lo abre. En Android TV puedes copiarlo a una memoria USB o transferirlo por tu método habitual. Si el televisor no utiliza Android, no funcionará.
 
 El APK de depuración está firmado con una clave de pruebas. Para conservar actualizaciones instalables en sucesivas compilaciones, genera y conserva una clave de firma propia antes de distribuir versiones; las claves de depuración generadas en distintos runners pueden variar.
@@ -31,7 +31,7 @@ La URL HTTPS debe devolver un arreglo JSON como `catalog-example.json`. Categor�
 Proyecto fuente y configuración CI creados; no compilados ni ejecutados en el entorno de entrega por ausencia de Android SDK/Gradle y acceso de red a sus repositorios. Las pruebas unitarias se ejecutan al compilar en GitHub. Se requiere probar instalación, control remoto, reproducción y cambio de fuentes en hardware real.
 
 ## Ampliación 0.2.0
-Se conserva la app y el identificador de paquete de 0.1.0. Nuevo `ProviderEngine` con consulta paralela, caché temporal, fichas de series y anime, películas TMDB (clave opcional), agenda de fútbol TheSportsDB (clave opcional), manifiestos JSON e importación de listas con snapshots reemplazables. En Servidores puedes activar/desactivar los adaptadores y administrar las suscripciones; Configuración permite introducir claves de API propias. No es necesario servidor. Las fichas sin vídeo se distinguen de las fuentes directas. Los resultados externos son metadatos, no películas disponibles. No se han validado derechos de fuentes que el usuario añada; importa exclusivamente fuentes autorizadas.
+Se conserva la app y el identificador de paquete de 0.4.0. Nuevo `ProviderEngine` con consulta paralela, caché temporal, fichas de series y anime, películas TMDB (clave opcional), agenda de fútbol TheSportsDB (clave opcional), manifiestos JSON e importación de listas con snapshots reemplazables. En Servidores puedes activar/desactivar los adaptadores y administrar las suscripciones; Configuración permite introducir claves de API propias. No es necesario servidor. Las fichas sin vídeo se distinguen de las fuentes directas. Los resultados externos son metadatos, no películas disponibles. No se han validado derechos de fuentes que el usuario añada; importa exclusivamente fuentes autorizadas.
 
 Consulte `docs/PROVEEDORES.md` y `docs/PRUEBAS.md`. Compilación: `gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug` (JDK 17, SDK 35, Gradle 8.9), o GitHub Actions. APK debug para pruebas, no lanzamiento firmado de producción. Los catálogos se actualizan al entrar y cada 30 minutos mientras la actividad permanece abierta. Los manifiestos son propios (no son todavía addons Stremio). No se ha verificado la compilación ni la reproducción en este entorno.
 
@@ -39,3 +39,6 @@ Nuevo adaptador Wikimedia Commons: archivos de vídeo abiertos filtrados por lic
 
 ## Cambios 0.3.0
 Continúa sobre 0.2.0. Ver `docs/INGENIERIA-REFERENCIA.md`, inventario `docs/APK-AUDIT.json` y `docs/PRUEBAS.md`. Nueva interfaz TV y móvil, importación local M3U y XMLTV, episodios, preferencias de pistas, calidad y posición VOD. La compilación sigue pendiente de validación. Los vídeos de fuentes con licencia abierta se distinguen de fichas y portales. Las APK adjuntas no forman parte del proyecto.
+
+## Laboratorio 0.4.0
+[Informe y pruebas](docs/INTEGRACION-0.4.0.md). En Servidores abre Diagnóstico o Laboratorio. Actions genera UniversalTV-APK y los informes independientes de FFmpeg y emulador. Los informes no equivalen a prueba en televisor físico.
