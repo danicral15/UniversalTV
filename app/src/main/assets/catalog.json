@@ -24,10 +24,12 @@
     "type": "media",
     "urls": [
       "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd"
     ],
     "credit": "© 2008 Blender Foundation / www.bigbuckbunny.org · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
-    "year": "2008"
+    "year": "2008",
+    "id": "imdb:tt1254207"
   },
   {
     "title": "Sintel",
@@ -98,6 +100,7 @@
       "https://upload.wikimedia.org/wikipedia/commons/c/cb/Tears_of_Steel_1080p.webm"
     ],
     "year": "2012",
-    "credit": "© Blender Foundation · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm · sin modificaciones"
+    "credit": "© Blender Foundation · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm · sin modificaciones",
+    "id": "imdb:tt2285752"
   }
 ]
