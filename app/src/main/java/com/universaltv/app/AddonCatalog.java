@@ -1,0 +1,61 @@
+package com.universaltv.app;
+import org.json.*;
+import java.net.URI;
+import java.util.*;
+import java.util.concurrent.*;
+
+/** Stremio HTTP data protocol, no downloaded executable code. */
+final class AddonCatalog {
+    static String category(String type){switch(type){case "movie":return "movies";case "series":return "series";case "tv":case "channel":return "tv";default:return "";}}
+    static String scope(String manifest)throws Exception{return "addon:"+ProviderEngine.hash(manifest)+":";}
+    static boolean owns(Catalog.Entry e,String manifest)throws Exception{return e.id().startsWith(scope(manifest));}
+    static String rawId(Catalog.Entry e,String manifest)throws Exception{String prefix=scope(manifest);if(!e.id().startsWith(prefix))return "";String s=e.id().substring(prefix.length());int pos=s.indexOf(':');return pos<0?"":s.substring(pos+1);}
+    static String rawType(Catalog.Entry e,String manifest)throws Exception{String prefix=scope(manifest);if(!e.id().startsWith(prefix))return "";String s=e.id().substring(prefix.length());int pos=s.indexOf(':');return pos<0?"":s.substring(0,pos);}
+    static String id(String manifest,String type,String id)throws Exception{
+        if(type.equals("movie")&&id.matches("tt[0-9]+")||type.equals("series")&&id.matches("tt[0-9]+(?::[0-9]+:[0-9]+)?"))return "imdb:"+id;
+        return scope(manifest)+type+":"+id;
+    }
+    static Catalog.Entry preview(JSONObject o,String type,String manifest,String name,boolean episode)throws Exception{
+        String raw=o.optString("id"),title=o.optString("name",o.optString("title")),cat=category(type);
+        if(!StreamResolver.safeId(raw)||title.isEmpty()||cat.isEmpty())return null;
+        String year=o.optString("releaseInfo",o.optString("year"));if(year.matches("[0-9]{4}.*"))year=year.substring(0,4);else year="";
+        String aliases=episode?"addon-video":"";
+        if(!episode&&type.equals("series"))aliases="addon-series";
+        return new Catalog.Entry(title,cat,ProviderEngine.clean(o.optString("description")),"metadata",Collections.emptyList(),id(manifest,type,raw),o.optString("poster",o.optString("thumbnail")),year,aliases,"Catálogo: "+name+" · derechos de integración según el proveedor");
+    }
+    static List<Catalog.Entry> parse(String json,String type,String url,String name)throws Exception{
+        JSONArray a=new JSONObject(json).optJSONArray("metas");List<Catalog.Entry> out=new ArrayList<>();if(a==null)return out;
+        for(int i=0;i<a.length();i++){JSONObject o=a.optJSONObject(i);if(o==null||!type.equals(o.optString("type",type)))continue;Catalog.Entry e=preview(o,type,url,name,false);if(e!=null)out.add(e);}return out;
+    }
+    static String catalogUrl(StreamResolver.Addon a,JSONObject c,String query,int skip)throws Exception{
+        String type=c.optString("type"),id=c.optString("id");if(category(type).isEmpty()||!StreamResolver.safeId(id))return null;
+        JSONArray extras=c.optJSONArray("extra");boolean search=false,page=false;boolean requiredSearch=false;
+        if(extras!=null)for(int i=0;i<extras.length();i++){JSONObject x=extras.optJSONObject(i);if(x==null)continue;String n=x.optString("name");boolean required=x.optBoolean("isRequired");if(n.equals("search")){search=true;requiredSearch=required;}else if(n.equals("skip"))page=true;else if(required)return null;}
+        if(requiredSearch&&query.isEmpty()||skip>0&&!page)return null;
+        // For catalogs without search, filter locally; don't claim remote search support.
+        List<String> args=new ArrayList<>();if(search&&!query.isEmpty())args.add("search="+ProviderEngine.enc(query).replace("+","%20"));if(page&&skip>0)args.add("skip="+skip);
+        return a.base+"catalog/"+type+"/"+id+(args.isEmpty()?"":"/"+String.join("&",args))+".json";
+    }
+    static List<Catalog.Entry> queryOne(String manifest,String section,String term,int skip,StreamResolver.Loader loader)throws Exception{
+        StreamResolver.Addon a=new StreamResolver.Addon(manifest,loader.get(manifest));List<Catalog.Entry> out=new ArrayList<>();JSONArray catalogs=a.manifest.optJSONArray("catalogs");if(catalogs==null)return out;
+        for(int i=0;i<catalogs.length();i++){JSONObject c=catalogs.optJSONObject(i);if(c==null)continue;String type=c.optString("type");if(!section.equals("all")&&!section.equals(category(type)))continue;String u=catalogUrl(a,c,term,skip);if(u==null)continue;
+            try{List<Catalog.Entry> items=parse(loader.get(u),type,manifest,a.name);out.addAll(items);}catch(Exception ignored){/* a failed catalog does not disable other catalogs */}}
+        return Catalog.combine(out);
+    }
+    static List<Catalog.Entry> query(Collection<String> manifests,String section,String term,int skip,StreamResolver.Loader loader,ExecutorService pool,Map<String,String> status){
+        List<Future<List<Catalog.Entry>>> jobs=new ArrayList<>();
+        for(String u:manifests)jobs.add(pool.submit(()->{try{List<Catalog.Entry> result=queryOne(u,section,term,skip,loader);status.put(u,"Catálogo consultado · "+result.size()+" fichas");return result;}catch(Exception e){status.put(u,"Catálogo: "+e.getClass().getSimpleName());return Collections.emptyList();}}));
+        List<Catalog.Entry> out=new ArrayList<>();long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(30);
+        for(Future<List<Catalog.Entry>> f:jobs)try{out.addAll(f.get(Math.max(1,until-System.nanoTime()),TimeUnit.NANOSECONDS));}catch(Exception e){f.cancel(true);}
+        return Catalog.combine(out);
+    }
+    static boolean canEpisodes(Catalog.Entry e){return e.category.equals("series")&&Arrays.asList(e.aliases.split("\\s+")).contains("addon-series");}
+    static List<Catalog.Entry> episodes(Catalog.Entry e,Collection<String> manifests,StreamResolver.Loader loader)throws Exception{
+        List<Catalog.Entry> out=new ArrayList<>();
+        for(String u:manifests){try{String raw=owns(e,u)?rawId(e,u):StreamResolver.streamId(e);if(raw.isEmpty()||!StreamResolver.safeId(raw))continue;
+            StreamResolver.Addon a=new StreamResolver.Addon(u,loader.get(u));if(!a.supportsResource("meta","series",raw))continue;JSONObject m=new JSONObject(loader.get(a.base+"meta/series/"+raw+".json")).optJSONObject("meta");if(m==null||!raw.equals(m.optString("id")))continue;JSONArray videos=m.optJSONArray("videos");if(videos==null)continue;
+            for(int i=0;i<videos.length();i++){JSONObject v=videos.optJSONObject(i);if(v==null)continue;Catalog.Entry item=preview(v,"series",u,a.name,true);if(item!=null)out.add(item);}
+        }catch(Exception ignored){}}
+        return Catalog.combine(out);
+    }
+}
