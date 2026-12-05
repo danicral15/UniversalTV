@@ -26,11 +26,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk UniversalTV-0.6.0-debug.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk UniversalTV-0.6.1-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: UniversalTV-APK
-          path: UniversalTV-0.6.0-debug.apk
+          path: UniversalTV-0.6.1-debug.apk
 
   external-media:
     runs-on: ubuntu-latest
@@ -74,7 +74,23 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: gradle --no-daemon :app:connectedDebugAndroidTest
+          script: |
+            gradle --no-daemon :app:assembleDebug
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.universaltv.app/.MainActivity
+            sleep 5
+            mkdir -p screenshots
+            adb exec-out screencap -p > screenshots/01-inicio-movil.png
+            set +e
+            gradle --no-daemon :app:connectedDebugAndroidTest
+            rc=$?
+            adb pull /sdcard/Android/data/com.universaltv.app/files/screenshots screenshots/instrumentadas || true
+            exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: UniversalTV-screenshots
+          path: screenshots/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
