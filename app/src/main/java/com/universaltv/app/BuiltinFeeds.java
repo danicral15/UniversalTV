@@ -17,10 +17,18 @@ final class BuiltinFeeds {
             out.add(new Catalog.Entry(title,cat,o.optString("description"),"media",Collections.singletonList(url),key,o.optString("logo"),year,aliases,o.optString("attribution")+" · "+license+" · "+page+" · LegalFreeIPTVPlaylist · "+basis));
         }return out;
     }
+    static String approvedPlaylist(String raw,boolean vod){
+        StringBuilder out=new StringBuilder("#EXTM3U\n");String header="";
+        for(String line:raw.split("\\r?\\n")){String s=line.trim();if(s.startsWith("#EXTINF:")){header=s;continue;}if(s.isEmpty()||s.startsWith("#"))continue;
+            if(!header.isEmpty()&&Catalog.valid(s)){String tier=Catalog.attribute(header,"x-tier"),lic=Catalog.attribute(header,"x-licence");boolean ok=vod?host(s,"archive.org")&&lic.matches("(?i)(https://creativecommons\\.org/(?:licenses/by(?:-sa)?/[0-9.]+|publicdomain/zero/1\\.0)/?|CC(?:0| BY(?:-SA)?)(?: [0-9.]+)?)"):(tier.isEmpty()||tier.equals("official"));if(ok)out.append(header).append('\n').append(s).append('\n');}
+            header="";
+        }return out.toString();
+    }
     static List<Catalog.Entry> parse(JSONObject p,String raw)throws Exception{
         String type=p.getString("type");if(type.equals("legal-json"))return legal(raw);
         if(type.equals("radio-directory")){JSONArray a=new JSONArray(raw);List<Catalog.Entry> out=new ArrayList<>();for(int i=0;i<a.length();i++){JSONObject o=a.optJSONObject(i);if(o==null)continue;String id=o.optString("stationuuid"),name=o.optString("name");if(id.isEmpty()||name.isEmpty())continue;out.add(new Catalog.Entry(name,"radio",o.optString("tags"),"metadata",Collections.emptyList(),"radio:"+id,o.optString("favicon"),"","country:"+o.optString("countrycode")+" lang:"+o.optString("language"),"Radio Browser · directorio, no autorización de reproducción"));}return out;}
-        if(type.equals("m3u")){List<Catalog.Entry> out=new ArrayList<>();for(Catalog.Entry e:Catalog.parseM3u(raw,p.getJSONArray("categories").getString(0),p.getString("url")))out.add(new Catalog.Entry(e.title,e.category,e.description,e.type,e.urls,e.key,e.poster,e.year,e.aliases+" "+tags(p.optJSONArray("countries"),"country:")+tags(p.optJSONArray("languages"),"lang:"),p.getString("name")+" · "+p.getString("terms")+" · disponibilidad y derechos sujetos al emisor"));return out;}
+        if(type.equals("nexonic-official")||type.equals("nexonic-vod"))raw=approvedPlaylist(raw,type.equals("nexonic-vod"));
+        if(type.equals("m3u")||type.equals("nexonic-official")||type.equals("nexonic-vod")){List<Catalog.Entry> out=new ArrayList<>();for(Catalog.Entry e:Catalog.parseM3u(raw,p.getJSONArray("categories").getString(0),p.getString("url")))out.add(new Catalog.Entry(e.title,e.category,e.description,e.type,e.urls,e.key,e.poster,e.year,e.aliases+" "+tags(p.optJSONArray("countries"),"country:")+tags(p.optJSONArray("languages"),"lang:"),p.getString("name")+" · "+p.getString("terms")+" · disponibilidad y derechos sujetos al emisor"));return out;}
         return Collections.emptyList();
     }
 }
