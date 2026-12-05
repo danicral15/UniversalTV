@@ -96,3 +96,16 @@ jobs:
         with:
           name: Android-playback-results
           path: app/build/outputs/androidTest-results/
+
+  catalog-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit published catalog endpoints
+        run: python3 tools/catalog_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Catalog-audit
+          path: catalog-audit.json
