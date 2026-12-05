@@ -9,4 +9,14 @@ public class StreamResolverTest {
     @Test public void manifestFilters() throws Exception {StreamResolver.Addon a=new StreamResolver.Addon("https://example.org/manifest.json","{\"id\":\"test\",\"name\":\"Test\",\"version\":\"1.0.0\",\"resources\":[{\"name\":\"stream\",\"types\":[\"movie\"],\"idPrefixes\":[\"tt\"]}]}");assertTrue(a.supports("movie","tt1234567"));assertFalse(a.supports("series","tt1234567:1:1"));assertFalse(a.supports("movie","mal:1"));}
     @Test public void directOnly() throws Exception {assertEquals(1,StreamResolver.parseStreams("{\"streams\":[{\"url\":\"https://example.org/a.mp4\"},{\"url\":\"http://example.org/b.mp4\"},{\"infoHash\":\"fake\"},{\"url\":\"https://example.org/x\",\"behaviorHints\":{\"proxyHeaders\":{}}}]}","Test").size());}
     @Test public void preferStableThenLanguage(){List<StreamResolver.Candidate> c=Arrays.asList(new StreamResolver.Candidate("https://example.org/a","A","Latino 1080p"),new StreamResolver.Candidate("https://example.org/b","B","English 720p"),new StreamResolver.Candidate("https://example.org/c","C","Latino 720p"));Map<String,Integer> f=Collections.singletonMap(c.get(0).url,1);assertEquals(c.get(2).url,StreamResolver.rank(c,f,1080,true).get(0).url);}
+
+    @Test public void automaticProviderResolution() throws Exception {
+        java.util.concurrent.ExecutorService pool=java.util.concurrent.Executors.newFixedThreadPool(2);
+        try{String m="https://example.org/manifest.json";Map<String,String> status=new java.util.concurrent.ConcurrentHashMap<>();
+            List<StreamResolver.Candidate> c=StreamResolver.resolve(e("tmdb:movie:123","movies","2020",""),Collections.emptyList(),Collections.singletonList(m),"tt1234567",u->{
+                if(u.equals(m))return "{\"id\":\"test\",\"name\":\"Test\",\"version\":\"1.0.0\",\"resources\":[\"stream\"],\"types\":[\"movie\"],\"idPrefixes\":[\"tt\"]}";
+                assertEquals("https://example.org/stream/movie/tt1234567.json",u);return "{\"streams\":[{\"url\":\"https://example.org/movie.mp4\",\"name\":\"Latino 720p\"}]}";
+            },pool,status);assertEquals(1,c.size());assertEquals("https://example.org/movie.mp4",c.get(0).url);
+        }finally{pool.shutdownNow();}
+    }
 }
