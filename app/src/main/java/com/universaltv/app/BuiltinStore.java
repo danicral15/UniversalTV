@@ -8,7 +8,7 @@ import android.content.ContentValues;
 
 /** Separate disk-backed snapshots, replaced transactionally; no video downloaded. */
 final class BuiltinStore extends SQLiteOpenHelper {
-    BuiltinStore(Context c){super(c,"builtin-catalog.db",null,2);}
+    BuiltinStore(Context c){super(c,"builtin-catalog.db",null,3);}
     @Override public void onCreate(SQLiteDatabase db){
         db.execSQL("CREATE TABLE entries(provider TEXT NOT NULL, id TEXT NOT NULL, cat TEXT NOT NULL, search TEXT NOT NULL, rank INTEGER NOT NULL, media INTEGER NOT NULL, body TEXT NOT NULL, PRIMARY KEY(provider,id))");
         db.execSQL("CREATE INDEX category_rank ON entries(cat,rank,id)");
@@ -24,7 +24,7 @@ final class BuiltinStore extends SQLiteOpenHelper {
         db.execSQL("INSERT INTO entry_search(docid,search) SELECT rowid,search FROM entries");
         db.execSQL("CREATE INDEX IF NOT EXISTS provider_cat ON entries(provider,cat)");
     }
-    @Override public void onUpgrade(SQLiteDatabase d,int old,int now){if(old<2)createSearch(d);}
+    @Override public void onUpgrade(SQLiteDatabase d,int old,int now){if(old<2)createSearch(d);if(old<3){String[] retired={"biskyt","nexonic-vod-movies","nexonic-vod-series"};for(String id:retired){d.delete("entries","provider=?",new String[]{id});d.delete("status","provider=?",new String[]{id});}}}
     static String searchExpression(String q){StringJoiner join=new StringJoiner(" ");for(String word:Catalog.normalize(q).split("[^\\p{L}\\p{N}]+"))if(!word.isEmpty())join.add("\""+word+"\"*");return join.toString();}
 
     void replace(String provider,List<Catalog.Entry> raw)throws Exception{

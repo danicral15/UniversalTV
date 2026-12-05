@@ -1,13 +1,11 @@
 [
   {
     "id": "biskyt",
-    "name": "LegalFreeIPTVPlaylist",
+    "name": "LegalFreeIPTVPlaylist · TV en vivo",
     "url": "https://biskyt.github.io/legalFreeIPTVplaylist/catalog.json",
     "type": "legal-json",
     "categories": [
-      "tv",
-      "movies",
-      "series"
+      "tv"
     ],
     "countries": [
       "INT"
@@ -18,7 +16,7 @@
     ],
     "refreshHours": 24,
     "status": "catalog-schema-inspected",
-    "playback": "HTTPS direct candidates; per-item license filter",
+    "playback": "Live HTTPS candidates only; per-item permission filter",
     "provenance": "https://github.com/biskyt/legalFreeIPTVplaylist",
     "terms": "https://github.com/biskyt/legalFreeIPTVplaylist#sources-and-credits",
     "checked": "2026-12-05",
@@ -151,7 +149,7 @@
     ],
     "refreshHours": 24,
     "status": "individual rights review",
-    "playback": "via reviewed open-license items in biskyt only",
+    "playback": "reference only; no automatic VOD feed",
     "provenance": "https://archive.org/developers/",
     "terms": "https://archive.org/about/terms.php",
     "checked": "2026-12-05",
@@ -247,50 +245,6 @@
     "terms": "Guide-specific",
     "checked": "2026-12-05",
     "enabled": false
-  },
-  {
-    "id": "nexonic-vod-movies",
-    "name": "Nexonic VOD películas",
-    "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u",
-    "type": "nexonic-vod",
-    "categories": [
-      "movies"
-    ],
-    "countries": [
-      "INT"
-    ],
-    "languages": [
-      "multiple"
-    ],
-    "refreshHours": 24,
-    "status": "Published playlist URL; per-item CC license and archive host filter",
-    "playback": "candidates only",
-    "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
-    "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
-    "checked": "2026-12-05",
-    "enabled": true
-  },
-  {
-    "id": "nexonic-vod-series",
-    "name": "Nexonic VOD series",
-    "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u",
-    "type": "nexonic-vod",
-    "categories": [
-      "series"
-    ],
-    "countries": [
-      "INT"
-    ],
-    "languages": [
-      "multiple"
-    ],
-    "refreshHours": 24,
-    "status": "Published playlist URL; per-item CC license and archive host filter",
-    "playback": "candidates only",
-    "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
-    "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
-    "checked": "2026-12-05",
-    "enabled": true
   },
   {
     "id": "technical-reference",
