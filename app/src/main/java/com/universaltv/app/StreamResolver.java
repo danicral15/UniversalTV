@@ -18,14 +18,15 @@ final class StreamResolver {
         Addon(String url,String raw)throws Exception{
             if(!Catalog.valid(url)||!URI.create(url).getPath().endsWith("/manifest.json")||URI.create(url).getQuery()!=null||URI.create(url).getFragment()!=null)throw new IllegalArgumentException("Manifiesto HTTPS sin parámetros");
             manifest=new JSONObject(raw);name=manifest.getString("name");manifest.getString("id");manifest.getString("version");
-            if(manifest.optJSONArray("resources")==null||!hasStream(manifest.optJSONArray("resources")))throw new IllegalArgumentException("Sin recurso stream");
+            if(manifest.optJSONArray("resources")==null||(!hasStream(manifest.optJSONArray("resources"))&&manifest.optJSONArray("catalogs")==null))throw new IllegalArgumentException("Sin recursos multimedia compatibles");
             if(manifest.optJSONObject("behaviorHints")!=null&&manifest.getJSONObject("behaviorHints").optBoolean("configurationRequired"))throw new IllegalArgumentException("Proveedor requiere configuración oficial previa");
             base=url.substring(0,url.length()-"manifest.json".length());
         }
         static boolean hasStream(JSONArray a){for(int i=0;i<a.length();i++){Object x=a.opt(i);if("stream".equals(x)||(x instanceof JSONObject&&"stream".equals(((JSONObject)x).optString("name"))))return true;}return false;}
         static boolean contains(JSONArray a,String val,boolean prefix){if(a==null)return true;for(int i=0;i<a.length();i++){String s=a.optString(i);if(!s.isEmpty()&&(prefix?val.startsWith(s):val.equals(s)))return true;}return false;}
-        boolean supports(String type,String id){
-            JSONArray a=manifest.optJSONArray("resources");for(int i=0;i<a.length();i++){Object x=a.opt(i);JSONObject r=x instanceof JSONObject?(JSONObject)x:null;if(!"stream".equals(x)&&(r==null||!"stream".equals(r.optString("name"))))continue;
+        boolean supports(String type,String id){return supportsResource("stream",type,id);}
+        boolean supportsResource(String resource,String type,String id){
+            JSONArray a=manifest.optJSONArray("resources");for(int i=0;i<a.length();i++){Object x=a.opt(i);JSONObject r=x instanceof JSONObject?(JSONObject)x:null;if(!resource.equals(x)&&(r==null||!resource.equals(r.optString("name"))))continue;
                 JSONArray types=r==null?null:r.optJSONArray("types"),prefix=r==null?null:r.optJSONArray("idPrefixes");
                 if(contains(types==null?manifest.optJSONArray("types"):types,type,false)&&contains(prefix==null?manifest.optJSONArray("idPrefixes"):prefix,id,true))return true;
             }return false;
@@ -71,11 +72,11 @@ final class StreamResolver {
     }
     static List<Candidate> resolve(Catalog.Entry e,Collection<Catalog.Entry> entries,Collection<String> manifests,String imdb,Loader loader,ExecutorService executor,Map<String,String> status)throws Exception{
         List<Candidate> out=local(e,entries);String id=imdb.isEmpty()?streamId(e):imdb,type=type(e,id);
-        if(type.isEmpty())return out;
+        if(type.isEmpty()&&!e.id().startsWith("addon:"))return out;
         // Crosswalk authorized identifiers, not title similarity.
-        if(!id.equals(streamId(e))){Catalog.Entry mapped=new Catalog.Entry(e.title,e.category,e.description,e.type,e.urls,"imdb:"+id,e.poster,e.year,e.aliases,e.credit);out.addAll(local(mapped,entries));}
+        if(!id.isEmpty()&&!type.isEmpty()&&!id.equals(streamId(e))){Catalog.Entry mapped=new Catalog.Entry(e.title,e.category,e.description,e.type,e.urls,"imdb:"+id,e.poster,e.year,e.aliases,e.credit);out.addAll(local(mapped,entries));}
         List<Future<List<Candidate>>> jobs=new ArrayList<>();
-        for(String url:manifests)jobs.add(executor.submit(()->{try{Addon a=new Addon(url,loader.get(url));List<Candidate> c=a.streams(type,id,loader);status.put(url,"Consulta stream · "+c.size()+" candidatos (no verificados)");return c;}catch(Exception ex){status.put(url,"Error stream · "+ex.getClass().getSimpleName());return Collections.emptyList();}}));
+        for(String url:manifests)jobs.add(executor.submit(()->{try{Addon a=new Addon(url,loader.get(url));String t=type,raw=id;if(e.id().startsWith("addon:")){if(!AddonCatalog.owns(e,url))return Collections.emptyList();t=AddonCatalog.rawType(e,url);raw=AddonCatalog.rawId(e,url);}if(t.isEmpty()||raw.isEmpty())return Collections.emptyList();List<Candidate> c=a.streams(t,raw,loader);status.put(url,"Consulta stream · "+c.size()+" candidatos (no verificados)");return c;}catch(Exception ex){status.put(url,"Error stream · "+ex.getClass().getSimpleName());return Collections.emptyList();}}));
         long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(18);
         for(Future<List<Candidate>> f:jobs){try{out.addAll(f.get(Math.max(1,end-System.nanoTime()),TimeUnit.NANOSECONDS));}catch(Exception ex){f.cancel(true);}}
         return out;
