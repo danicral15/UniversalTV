@@ -26,8 +26,52 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk UniversalTV-0.3.0-debug.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk UniversalTV-0.4.0-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: UniversalTV-APK
-          path: UniversalTV-0.3.0-debug.apk
+          path: UniversalTV-0.4.0-debug.apk
+
+  external-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify FFmpeg
+        run: ffmpeg -version
+      - name: Decode external HLS DASH and MP4
+        run: python3 tools/media_lab.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Media-diagnostics
+          path: media-results.json
+  android-playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: gradle --no-daemon :app:connectedDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-playback-results
+          path: app/build/outputs/androidTest-results/
