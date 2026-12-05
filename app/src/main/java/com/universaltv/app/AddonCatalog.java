@@ -6,7 +6,7 @@ import java.util.concurrent.*;
 
 /** Stremio HTTP data protocol, no downloaded executable code. */
 final class AddonCatalog {
-    static String category(String type){switch(type){case "movie":return "movies";case "series":return "series";case "tv":case "channel":return "tv";default:return "";}}
+    static String category(String type){switch(type){case "movie":return "movies";case "series":return "series";case "anime":return "anime";case "tv":case "channel":return "tv";default:return "";}}
     static String scope(String manifest)throws Exception{return "addon:"+ProviderEngine.hash(manifest)+":";}
     static boolean owns(Catalog.Entry e,String manifest)throws Exception{return e.id().startsWith(scope(manifest));}
     static String rawId(Catalog.Entry e,String manifest)throws Exception{String prefix=scope(manifest);if(!e.id().startsWith(prefix))return "";String s=e.id().substring(prefix.length());int pos=s.indexOf(':');return pos<0?"":s.substring(pos+1);}

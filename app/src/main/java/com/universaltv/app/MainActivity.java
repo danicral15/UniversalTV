@@ -48,9 +48,18 @@ public class MainActivity extends Activity {
         favorites.addAll(prefs.getStringSet("favorites",Collections.emptySet()));verifiedVideo.addAll(prefs.getStringSet("verifiedVideo",Collections.emptySet()));addonManifests.addAll(prefs.getStringSet("addonManifests",Collections.emptySet()));try{org.json.JSONObject p=new org.json.JSONObject(prefs.getString("peerInstances","{}"));Iterator<String> it=p.keys();while(it.hasNext()){String k=it.next();peerInstances.put(PeerTubeProvider.base(k),p.getString(k));}}catch(Exception ignored){}
         try{for(Catalog.Entry e:Catalog.parseJson(prefs.getString("saved","[]")))saved.put(e.id(),e);}catch(Exception ignored){}
         try{org.json.JSONObject o=new org.json.JSONObject(prefs.getString("subscriptions","{}"));Iterator<String> it=o.keys();while(it.hasNext()){String k=it.next();if(Catalog.valid(k))subscriptions.put(k,o.getString(k));}}catch(Exception ignored){}
+        seedPrototypeAddons();
         showHome();
         handler.postDelayed(periodic,30*60*1000L);
         if(!subscriptions.isEmpty())refresh();syncBuiltins(false);
+    }
+    private void seedPrototypeAddons(){
+        if(prefs.getBoolean("prototypeAddonsSeededV1",false))return;
+        String[] active={"https://v3-cinemeta.strem.io/manifest.json","https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json","https://anime-kitsu.strem.fun/manifest.json","https://stremio.github.io/stremio-static-addon-example/manifest.json"};
+        String[] inactive={"https://v3-channels.strem.io/manifest.json","https://watchhub.stremio/manifest.json"};
+        for(String u:active)addonManifests.add(u);
+        for(String u:inactive)if(addonManifests.add(u))disabled.add(u);
+        prefs.edit().putStringSet("addonManifests",new HashSet<>(addonManifests)).putStringSet("disabled",new HashSet<>(disabled)).putBoolean("prototypeAddonsSeededV1",true).apply();
     }
     private int dp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
     private LinearLayout vertical(){LinearLayout v=new LinearLayout(this);v.setOrientation(LinearLayout.VERTICAL);return v;}
