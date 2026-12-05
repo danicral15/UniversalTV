@@ -28,7 +28,7 @@
     "id": "nexonic-co",
     "name": "Nexonic IPTV Colombia",
     "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/co.m3u",
-    "type": "m3u",
+    "type": "nexonic-official",
     "categories": [
       "tv"
     ],
@@ -39,8 +39,8 @@
       "spa"
     ],
     "refreshHours": 24,
-    "status": "documented endpoint pattern; runtime check pending",
-    "playback": "direct candidates",
+    "status": "Published playlist URL; integration test pending",
+    "playback": "Official tier candidates only; community excluded",
     "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
     "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
     "checked": "2026-12-05",
@@ -50,7 +50,7 @@
     "id": "nexonic-es",
     "name": "Nexonic IPTV español",
     "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/languages/es.m3u",
-    "type": "m3u",
+    "type": "nexonic-official",
     "categories": [
       "tv"
     ],
@@ -61,8 +61,8 @@
       "spa"
     ],
     "refreshHours": 24,
-    "status": "documented list; runtime check pending",
-    "playback": "direct candidates",
+    "status": "Published playlist URL; integration test pending",
+    "playback": "Official tier candidates only; community excluded",
     "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
     "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
     "checked": "2026-12-05",
@@ -245,6 +245,66 @@
     "playback": "none",
     "provenance": "https://github.com/iptv-org/epg",
     "terms": "Guide-specific",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "nexonic-vod-movies",
+    "name": "Nexonic VOD películas",
+    "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u",
+    "type": "nexonic-vod",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Published playlist URL; per-item CC license and archive host filter",
+    "playback": "candidates only",
+    "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
+    "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "nexonic-vod-series",
+    "name": "Nexonic VOD series",
+    "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u",
+    "type": "nexonic-vod",
+    "categories": [
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Published playlist URL; per-item CC license and archive host filter",
+    "playback": "candidates only",
+    "provenance": "https://github.com/nexonic-technologies/nexonic-iptv",
+    "terms": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/TIERS.md",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "technical-reference",
+    "name": "Awesome Piracy — referencia técnica",
+    "url": "https://github.com/Igglybuff/awesome-piracy",
+    "type": "reference",
+    "categories": [],
+    "countries": [],
+    "languages": [],
+    "refreshHours": 0,
+    "status": "Archived 2023; reference only",
+    "playback": "not a media provider",
+    "provenance": "https://github.com/Igglybuff/awesome-piracy",
+    "terms": "CC0 for directory; third-party works separately licensed",
     "checked": "2026-12-05",
     "enabled": false
   }
