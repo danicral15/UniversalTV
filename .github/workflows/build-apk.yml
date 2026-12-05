@@ -26,11 +26,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk UniversalTV-0.6.1-debug.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk UniversalTV-0.7.0-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: UniversalTV-APK
-          path: UniversalTV-0.6.1-debug.apk
+          path: UniversalTV-0.7.0-debug.apk
 
   external-media:
     runs-on: ubuntu-latest
