@@ -31,6 +31,36 @@ jobs:
         with:
           name: UniversalTV-APK
           path: UniversalTV-1.0.0-debug.apk
+      - name: Build permanently signed APK when configured
+        id: stable_signing
+        shell: bash
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.UNIVERSALTV_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.UNIVERSALTV_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SIGNING_KEYSTORE_BASE64" || -z "$SIGNING_STORE_PASSWORD" ]]; then
+            echo '::warning::Permanent signing not configured. Debug APK is for testing only.'
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          umask 077
+          KEYSTORE="$RUNNER_TEMP/universaltv-signing.p12"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
+          gradle --no-daemon :app:assembleRelease -PuniversalVersionCode="$VERSION_CODE"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          TOOLS="$SDK/build-tools/35.0.0"
+          "$TOOLS/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/universaltv-aligned.apk"
+          "$TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias universaltv --ks-pass env:SIGNING_STORE_PASSWORD --key-pass env:SIGNING_STORE_PASSWORD --out UniversalTV-stable.apk "$RUNNER_TEMP/universaltv-aligned.apk"
+          "$TOOLS/apksigner" verify --verbose --print-certs UniversalTV-stable.apk
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.stable_signing.outputs.ready == 'true'
+        with:
+          name: UniversalTV-APK-Stable
+          path: UniversalTV-stable.apk
 
   external-media:
     runs-on: ubuntu-latest
