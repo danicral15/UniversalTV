@@ -521,7 +521,7 @@
     "id": "mametchi-telechancho",
     "name": "Telechancho Infinity",
     "url": "https://telechancho.github.io/telechancho-iptv/telechancho-infinity.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -532,10 +532,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -543,7 +543,7 @@
     "id": "mametchi-m3ucl-ar",
     "name": "M3U.CL Argentina",
     "url": "https://www.m3u.cl/lista/AR.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -554,10 +554,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -565,7 +565,7 @@
     "id": "mametchi-m3ucl-bo",
     "name": "M3U.CL Bolivia",
     "url": "https://www.m3u.cl/lista/BO.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -576,10 +576,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -587,7 +587,7 @@
     "id": "mametchi-m3ucl-br",
     "name": "M3U.CL Brasil",
     "url": "https://www.m3u.cl/lista/BR.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -598,10 +598,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -609,7 +609,7 @@
     "id": "mametchi-m3ucl-cl",
     "name": "M3U.CL Chile",
     "url": "https://www.m3u.cl/lista/CL.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -620,10 +620,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -631,7 +631,7 @@
     "id": "mametchi-m3ucl-co",
     "name": "M3U.CL Colombia",
     "url": "https://www.m3u.cl/lista/CO.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -642,10 +642,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -653,7 +653,7 @@
     "id": "mametchi-m3ucl-ec",
     "name": "M3U.CL Ecuador",
     "url": "https://www.m3u.cl/lista/EC.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -664,10 +664,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -675,7 +675,7 @@
     "id": "mametchi-m3ucl-es",
     "name": "M3U.CL España",
     "url": "https://www.m3u.cl/lista/ES.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -686,10 +686,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -697,7 +697,7 @@
     "id": "mametchi-m3ucl-mx",
     "name": "M3U.CL México",
     "url": "https://www.m3u.cl/lista/MX.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -708,10 +708,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -719,7 +719,7 @@
     "id": "mametchi-m3ucl-py",
     "name": "M3U.CL Paraguay",
     "url": "https://www.m3u.cl/lista/PY.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -730,10 +730,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -741,7 +741,7 @@
     "id": "mametchi-m3ucl-pe",
     "name": "M3U.CL Perú",
     "url": "https://www.m3u.cl/lista/PE.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -752,10 +752,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -763,7 +763,7 @@
     "id": "mametchi-m3ucl-do",
     "name": "M3U.CL República Dominicana",
     "url": "https://www.m3u.cl/lista/DO.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -774,10 +774,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -785,7 +785,7 @@
     "id": "mametchi-m3ucl-ve",
     "name": "M3U.CL Venezuela",
     "url": "https://www.m3u.cl/lista/VE.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -796,10 +796,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -807,9 +807,8 @@
     "id": "mametchi-m3ucl-musica",
     "name": "M3U.CL Música",
     "url": "https://www.m3u.cl/lista/musica.m3u",
-    "type": "reference",
+    "type": "m3u",
     "categories": [
-      "tv",
       "radio"
     ],
     "countries": [
@@ -818,19 +817,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-m3ucl-religiosos",
     "name": "M3U.CL Religiosos",
     "url": "https://www.m3u.cl/lista/religiosos.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -841,10 +840,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -852,7 +851,7 @@
     "id": "mametchi-m3ucl-total",
     "name": "M3U.CL Total",
     "url": "https://www.m3u.cl/lista/total.m3u",
-    "type": "reference",
+    "type": "m3u",
     "categories": [
       "tv",
       "radio"
@@ -863,19 +862,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-iptv-org-es",
     "name": "IPTV-org · Español",
     "url": "https://iptv-org.github.io/iptv/languages/spa.m3u",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -886,10 +885,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -897,7 +896,7 @@
     "id": "mametchi-tdt-tv",
     "name": "TDTChannels TV",
     "url": "https://www.tdtchannels.com/lists/tv.m3u8",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -908,10 +907,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -919,7 +918,7 @@
     "id": "mametchi-tdt-tv_mpd",
     "name": "TDTChannels M3U8+MPD",
     "url": "https://www.tdtchannels.com/lists/tv_mpd.m3u8",
-    "type": "channel-directory",
+    "type": "m3u",
     "categories": [
       "tv"
     ],
@@ -930,10 +929,10 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Listed in supplied README; metadata only, availability unverified",
-    "playback": "No stream URLs retained; exact ID joins authorized candidates",
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": true
   },
@@ -941,7 +940,7 @@
     "id": "mametchi-tdt-radio",
     "name": "TDTChannels Radio",
     "url": "https://www.tdtchannels.com/lists/radio.m3u8",
-    "type": "reference",
+    "type": "m3u",
     "categories": [
       "radio"
     ],
@@ -951,19 +950,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-tdt-tvradio",
     "name": "TDTChannels TV+Radio",
     "url": "https://www.tdtchannels.com/lists/tvradio.m3u8",
-    "type": "reference",
+    "type": "m3u",
     "categories": [
       "tv",
       "radio"
@@ -974,19 +973,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-tdt-tvradio_mpd",
     "name": "TDTChannels TV+Radio M3U8+MPD",
     "url": "https://www.tdtchannels.com/lists/tvradio_mpd.m3u8",
-    "type": "reference",
+    "type": "m3u",
     "categories": [
       "tv",
       "radio"
@@ -997,19 +996,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-cartoons",
     "name": "Dibujos animados",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
+    "url": "https://mametchikitty.github.io/Listas-IPTV/dibujos-animados.m3u",
+    "type": "m3u",
     "categories": [
       "cartoons"
     ],
@@ -1019,19 +1018,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-ghibli",
     "name": "Studio Ghibli Latino",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
+    "url": "https://mametchikitty.github.io/Listas-IPTV/studio-ghibli-latino.m3u",
+    "type": "m3u",
     "categories": [
       "anime",
       "movies"
@@ -1042,19 +1041,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-mario",
     "name": "Super Mario Bros. La película",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
+    "url": "https://mametchikitty.github.io/Listas-IPTV/super-mario-bros-la-pelicula.m3u",
+    "type": "m3u",
     "categories": [
       "movies"
     ],
@@ -1064,19 +1063,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-animal-crossing",
     "name": "Animal Crossing La película",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
+    "url": "https://mametchikitty.github.io/Listas-IPTV/animal-crossing.m3u",
+    "type": "m3u",
     "categories": [
       "movies"
     ],
@@ -1086,19 +1085,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-jefe",
     "name": "Un jefe en pañales",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
+    "url": "https://mametchikitty.github.io/Listas-IPTV/jefe-en-pañales.m3u",
+    "type": "m3u",
     "categories": [
       "movies"
     ],
@@ -1108,19 +1107,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-peliculas",
     "name": "Archivo peliculas.m3u",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
+    "url": "https://mametchikitty.github.io/Listas-IPTV/peliculas.m3u",
+    "type": "m3u",
     "categories": [
       "movies"
     ],
@@ -1130,19 +1129,19 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-pooh",
     "name": "Archivo Winnie the Pooh (2011)",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
+    "url": "https://raw.githubusercontent.com/mametchikitty/Listas-IPTV/main/appleott/Winnie%20the%20Pooh%20(2011).m3u",
+    "type": "m3u",
     "categories": [
       "movies"
     ],
@@ -1152,38 +1151,40 @@
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-test",
     "name": "Archivo test.m3u",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
-    "type": "reference",
-    "categories": [],
+    "url": "https://mametchikitty.github.io/Listas-IPTV/test.m3u",
+    "type": "m3u",
+    "categories": [
+      "tv"
+    ],
     "countries": [
       "INT"
     ],
     "languages": [
       "multiple"
     ],
-    "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "mametchi-passion",
     "name": "Passion Wii Streaming",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "url": "http://gluvu.atspace.cc/Passion%20Wii%20Streaming",
     "type": "reference",
     "categories": [
       "tv"
@@ -1195,17 +1196,17 @@
       "multiple"
     ],
     "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "status": "Registrada; formato HTTP/DangoPlayer no compatible con el importador HTTPS",
+    "playback": "No compatible con el importador actual",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": false
   },
   {
     "id": "mametchi-passion-kids",
     "name": "Passion Wii Streaming Zona Kids",
-    "url": "https://github.com/mametchikitty/Listas-IPTV",
+    "url": "http://gluvu.atspace.cc/Zona%20Kids",
     "type": "reference",
     "categories": [
       "tv"
@@ -1217,11 +1218,241 @@
       "multiple"
     ],
     "refreshHours": 0,
-    "status": "Listed in supplied repository; reference only, not activated",
-    "playback": "No stream import or playback",
+    "status": "Registrada; formato HTTP/DangoPlayer no compatible con el importador HTTPS",
+    "playback": "No compatible con el importador actual",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
-    "terms": "Individual source permissions and availability not established",
+    "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": false
+  },
+  {
+    "id": "user-sports-01",
+    "name": "IPTV Deportes · Lista 1",
+    "url": "https://bit.ly/DEPOrt-m3u",
+    "originalUrl": "http://bit.ly/DEPOrt-m3u",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-02",
+    "name": "IPTV Deportes · Lista 2",
+    "url": "https://bit.ly/Varia-dos",
+    "originalUrl": "http://bit.ly/Varia-dos",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-03",
+    "name": "IPTV Deportes · Lista 3",
+    "url": "https://bit.ly/lati-noIPTV",
+    "originalUrl": "http://bit.ly/lati-noIPTV",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-04",
+    "name": "IPTV Deportes · Lista 4",
+    "url": "https://bit.ly/iptvgratis-vip",
+    "originalUrl": "http://bit.ly/iptvgratis-vip",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-05",
+    "name": "IPTV Deportes · Lista 5",
+    "url": "https://bit.ly/m3u-pro",
+    "originalUrl": "http://bit.ly/m3u-pro",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-06",
+    "name": "IPTV Deportes · Lista 6",
+    "url": "https://pastebin.com/raw/nxSL4z4s",
+    "originalUrl": "https://pastebin.com/raw/nxSL4z4s",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-07",
+    "name": "IPTV Deportes · Lista 7",
+    "url": "https://pastebin.com/raw/7Pmkdt1y",
+    "originalUrl": "https://pastebin.com/raw/7Pmkdt1y",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-08",
+    "name": "IPTV Deportes · Lista 8",
+    "url": "https://pastebin.com/raw/sFrdVez0",
+    "originalUrl": "https://pastebin.com/raw/sFrdVez0",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-09",
+    "name": "IPTV Deportes · Lista 9",
+    "url": "https://snippet.host/dxzipt/raw",
+    "originalUrl": "https://snippet.host/dxzipt/raw",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
+  },
+  {
+    "id": "user-sports-10",
+    "name": "IPTV Deportes · Lista 10",
+    "url": "https://www.achoapps.com/listas/lista6.m3u",
+    "originalUrl": "https://www.achoapps.com/listas/lista6.m3u",
+    "type": "m3u",
+    "categories": [
+      "sports"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "playback": "Importación M3U; reproducción sin comprobar",
+    "provenance": "Enlace aportado por el usuario en captura",
+    "terms": "No comprobado",
+    "checked": "2026-12-05",
+    "enabled": true
   }
 ]
