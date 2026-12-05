@@ -4,8 +4,6 @@ import json, subprocess, time, urllib.request, urllib.error
 from pathlib import Path
 SAMPLES = [
  ("Big Buck Bunny VOD DASH","DASH","https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd"),
- ("Big Buck Bunny film","MP4","https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"),
- ("Sintel film","MP4","https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"),
  ("Spring film","WEBM","https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm"),
  ("Tears of Steel film","WEBM","https://media.xiph.org/tearsofsteel/tears_of_steel_1080p.webm"),
  ("Apple HLS fMP4","HLS","https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"),
