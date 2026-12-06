@@ -227,14 +227,15 @@ public class MainActivity extends Activity {
     private void extensionsDialog(){
         if(extensionBusy){toast("Operación de extensión en curso");return;}
         List<ExtensionManager.Installed> items=extensions.list();
-        String[] choices=new String[items.size()+4];choices[0]="+ Instalar desde URL HTTPS";choices[1]="+ Instalar archivo JSON local";choices[2]="+ Pegar paquete JSON";choices[3]="+ Instalar muestra incluida";
-        for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+4]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
+        String[] choices=new String[items.size()+5];choices[0]="+ Instalar desde URL HTTPS";choices[1]="+ Instalar archivo JSON local";choices[2]="+ Pegar paquete JSON";choices[3]="+ Instalar muestra incluida";choices[4]="Consultar inventario de referencias";
+        for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+5]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
         new AlertDialog.Builder(this).setTitle("Gestor de extensiones").setItems(choices,(d,w)->{
             if(w==0){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("https://proveedor.example/extension.json");new AlertDialog.Builder(this).setTitle("Instalar extensión compatible").setMessage("Paquetes autorizados: JSON o transformación JavaScript aislada, sin red ni acceso a archivos.").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->extensionOperation(input.getText().toString().trim(),null)).show();return;}
             if(w==1){pickLocalExtension();return;}
             if(w==2){pasteLocalExtension();return;}
             if(w==3){new AlertDialog.Builder(this).setTitle("Muestra incluida").setMessage("Instala un vídeo público de prueba, sin descargar archivos de configuración. No incluye repositorios externos.").setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->runLocalInstall(()->LocalExtensionInput.sample())).show();return;}
-            ExtensionManager.Installed x=items.get(w-4);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar","Revisar dependencias"};
+            if(w==4){showReferenceInventory();return;}
+            ExtensionManager.Installed x=items.get(w-5);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar","Revisar dependencias"};
             new AlertDialog.Builder(this).setTitle(x.pkg.name+" · v"+x.pkg.version).setItems(actions,(a,b)->{
                 if(b==1){if(x.source.startsWith("local:")){toast("Selecciona el nuevo JSON desde Instalar archivo local");pickLocalExtension();}else extensionOperation(x.source,x.pkg.id);return;}
                 if(b==3){extensionDependencies(x);return;}
@@ -246,7 +247,7 @@ public class MainActivity extends Activity {
     private void pickLocalExtension(){
         if(extensionBusy){toast("Operación de extensión en curso");return;}
         new AlertDialog.Builder(this).setTitle("Instalar archivo local")
-            .setMessage("Selecciona un paquete JSON schema 1 de contenido autorizado. No admite scripts, APK ni repositorios. Para actualizar un paquete local, selecciona el mismo ID con versión superior.")
+            .setMessage("Selecciona un paquete JSON schema 1 de contenido autorizado. Los inventarios de repositorios se guardan como referencias separadas, no como extensiones. No admite APK ni scripts locales. Para actualizar un paquete local, selecciona el mismo ID con versión superior.")
             .setNegativeButton("Cancelar",null).setPositiveButton("Seleccionar archivo",(a,b)->pick(REQUEST_LOCAL_EXTENSION)).show();
     }
     private void pasteLocalExtension(){
@@ -267,7 +268,7 @@ public class MainActivity extends Activity {
         extensionBusy=true;
         localIo.execute(()->{
             String result;boolean success=false;
-            try{extensions.installLocal(reader.read());result="Paquete local guardado. Selecciónalo y pulsa Activar.";success=true;}
+            try{String raw=reader.read();if(ReferenceInventory.recognizes(raw)){org.json.JSONArray refs=ReferenceInventory.parse(raw);if(!prefs.edit().putString("referenceInventory",refs.toString()).commit())throw new IOException("No se pudo guardar");result=refs.length()+" referencias guardadas; ninguna extensión instalada. Consulta el inventario.";}else{extensions.installLocal(raw);result="Paquete local guardado. Selecciónalo y pulsa Activar.";}success=true;}
             catch(Exception e){result=LocalExtensionInput.error(e);}
             final String message=result;final boolean ok=success;
             runOnUiThread(()->{if(isDestroyed())return;extensionBusy=false;saveProviderState();render();
@@ -275,6 +276,15 @@ public class MainActivity extends Activity {
                 else new AlertDialog.Builder(this).setTitle("No se instaló la extensión").setMessage(message).setPositiveButton("Cerrar",(a,b)->extensionsDialog()).show();
             });
         });
+    }
+    private void showReferenceInventory(){
+        try{
+            org.json.JSONArray refs=new org.json.JSONArray(prefs.getString("referenceInventory","[]"));
+            if(refs.length()==0){new AlertDialog.Builder(this).setTitle("Inventario de referencias").setMessage("Aún no hay referencias guardadas. Importa un inventario JSON local.").setPositiveButton("Cerrar",null).show();return;}
+            String[] labels=new String[refs.length()];
+            for(int i=0;i<refs.length();i++)labels[i]=refs.getJSONObject(i).getString("name")+" · Solo referencia";
+            new AlertDialog.Builder(this).setTitle("Inventario: "+refs.length()+" referencias").setItems(labels,null).setNeutralButton("Borrar inventario",(a,b)->new AlertDialog.Builder(this).setMessage("¿Borrar las referencias guardadas?").setNegativeButton("Cancelar",null).setPositiveButton("Borrar",(c,d)->{prefs.edit().remove("referenceInventory").apply();extensionsDialog();}).show()).setPositiveButton("Cerrar",null).show();
+        }catch(Exception e){toast("No se pudo leer el inventario");}
     }
     private void extensionDependencies(ExtensionManager.Installed x){
         StringBuilder details=new StringBuilder("Paquete: "+x.pkg.id+" · v"+x.pkg.version+"\n");
