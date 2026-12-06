@@ -22,9 +22,8 @@ final class UniversalImport {
         }
         String raw=loader.load(u).trim().replace("\uFEFF","");
         if(raw.startsWith("#EXTM3U")){
-            if(MediaProbe.detect("",raw.getBytes(java.nio.charset.StandardCharsets.UTF_8))==MediaProbe.Kind.HLS){
-                String info=MediaProbe.manifestInfo(MediaProbe.Kind.HLS,raw.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                return new Found("direct",u,host+" · HLS",Collections.singletonList(new Catalog.Entry("Transmisión HLS · "+host,category,info+" · reproducción no verificada","media",Collections.singletonList(u))));
+            if(HlsProviderAdapter.recognizes(raw)){
+                return new Found("direct",u,host+" · HLS",Collections.singletonList(HlsProviderAdapter.adapt(u,category,raw)));
             }
             return checked(category,u,host,Catalog.parseM3u(raw,category,u));
         }
