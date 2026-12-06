@@ -41,6 +41,30 @@ final class ExtensionManager {
             validateDeps(x.pkg,map,visiting);
         }}finally{visiting.remove(p.id);}
     }
+    /** Plans activation only for locally installed, validated catalog packages. Never downloads code. */
+    static List<String> activationPlan(String id,Map<String,Installed> map)throws IOException{
+        List<String> plan=new ArrayList<>();
+        planVisit(id,1,map,new HashSet<>(),new HashSet<>(),plan);
+        return plan;
+    }
+    private static void planVisit(String id,int min,Map<String,Installed> map,Set<String> visiting,Set<String> done,List<String> plan)throws IOException{
+        Installed x=map.get(id);
+        if(x==null)throw new IOException("Falta instalar "+id+" v"+min);
+        if(x.pkg.version<min)throw new IOException("Actualiza "+id+" a v"+min+" o superior");
+        if(done.contains(id))return;
+        if(!visiting.add(id))throw new IOException("Dependencia circular: "+id);
+        for(Map.Entry<String,Integer> dep:x.pkg.dependencies.entrySet())planVisit(dep.getKey(),dep.getValue(),map,visiting,done,plan);
+        visiting.remove(id);done.add(id);
+        if(!x.enabled)plan.add(id);
+    }
+    synchronized List<String> pendingActivation(String id)throws IOException{return activationPlan(id,installed);}
+    synchronized void activatePlan(String id,List<String> approved)throws Exception{
+        List<String> current=activationPlan(id,installed);
+        if(!current.equals(approved))throw new IOException("El plan cambió; vuelve a revisarlo");
+        Map<String,Installed> next=new LinkedHashMap<>(installed);
+        for(String key:current){Installed x=next.get(key);next.put(key,new Installed(x.pkg,x.source,true));}
+        persist(next);
+    }
     synchronized void enable(String id,boolean value)throws Exception{
         Installed x=installed.get(id);if(x==null)throw new IOException("No instalado");
         Map<String,Installed> next=new LinkedHashMap<>(installed);next.put(id,new Installed(x.pkg,x.source,value));persist(next);

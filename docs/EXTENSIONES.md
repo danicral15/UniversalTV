@@ -55,3 +55,7 @@ Ejemplo de prueba (enlace ficticio):
 ```
 
 No hay instalación arbitraria de repositorios GitHub, motores Node.js/Go nativos ni gestor npm/pip/go. No se integran extractores que eluden controles de acceso. Compilación y pruebas de dispositivo pendientes.
+
+## Revisión de dependencias y activación conjunta
+
+Más → Servidores → Gestionar extensiones → seleccionar paquete → Revisar dependencias. Muestra dependencias directas ausentes, inactivas o de versión insuficiente, y calcula un plan transitivo en orden de dependencias antes del paquete principal. La activación conjunta requiere confirmación y se persiste como una única operación; si cambia el plan se cancela. No descarga dependencias automáticamente ni activa código externo. Solo funciona con paquetes de catálogo ya instalados y validados. Node.js, Go, BitTorrent, MCP y los adaptadores de repositorios externos no se añaden en este cambio. Cinco pruebas unitarias cubren orden, estados, versiones y ciclos.

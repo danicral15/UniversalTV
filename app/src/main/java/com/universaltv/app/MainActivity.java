@@ -220,12 +220,36 @@ public class MainActivity extends Activity {
         for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+1]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
         new AlertDialog.Builder(this).setTitle("Gestor de extensiones").setItems(choices,(d,w)->{
             if(w==0){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("https://proveedor.example/extension.json");new AlertDialog.Builder(this).setTitle("Instalar extensión compatible").setMessage("Paquetes autorizados: JSON o transformación JavaScript aislada, sin red ni acceso a archivos.").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->extensionOperation(input.getText().toString().trim(),null)).show();return;}
-            ExtensionManager.Installed x=items.get(w-1);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar"};
+            ExtensionManager.Installed x=items.get(w-1);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar","Revisar dependencias"};
             new AlertDialog.Builder(this).setTitle(x.pkg.name+" · v"+x.pkg.version).setItems(actions,(a,b)->{
                 if(b==1){extensionOperation(x.source,x.pkg.id);return;}
+                if(b==3){extensionDependencies(x);return;}
                 try{if(b==0)extensions.enable(x.pkg.id,!x.enabled);else extensions.remove(x.pkg.id);saveProviderState();render();extensionsDialog();}catch(Exception e){toast(e.getMessage());}
             }).setNegativeButton("Cerrar",null).show();
         }).setNegativeButton("Cerrar",null).show();
+    }
+    private void extensionDependencies(ExtensionManager.Installed x){
+        StringBuilder details=new StringBuilder("Paquete: "+x.pkg.id+" · v"+x.pkg.version+"\n");
+        details.append("Origen declarado: ").append(x.pkg.producer).append("\n");
+        details.append("Dependencias de catálogos (no npm, pip ni Go):\n");
+        Map<String,ExtensionManager.Installed> have=new LinkedHashMap<>();
+        for(ExtensionManager.Installed item:extensions.list())have.put(item.pkg.id,item);
+        if(x.pkg.dependencies.isEmpty())details.append("Sin dependencias directas\n");
+        for(Map.Entry<String,Integer> dep:x.pkg.dependencies.entrySet()){
+            ExtensionManager.Installed item=have.get(dep.getKey());
+            details.append(dep.getKey()).append(" v").append(dep.getValue()).append("+ · ");
+            details.append(item==null?"No instalado":item.pkg.version<dep.getValue()?"Versión insuficiente":item.enabled?"Activo":"Inactivo").append("\n");
+        }
+        AlertDialog.Builder dialog=new AlertDialog.Builder(this).setTitle("Dependencias").setNegativeButton("Cerrar",null);
+        try{
+            final List<String> plan=extensions.pendingActivation(x.pkg.id);
+            details.append("\n").append(plan.isEmpty()?"No hay activaciones pendientes":"Activación propuesta: "+String.join(" → ",plan));
+            if(!plan.isEmpty())dialog.setPositiveButton("Activar plan",(a,b)->{
+                try{extensions.activatePlan(x.pkg.id,plan);saveProviderState();render();toast("Paquetes activados");}
+                catch(Exception e){toast(e.getMessage());}
+            });
+        }catch(Exception e){details.append("\nBloqueado: ").append(e.getMessage());}
+        dialog.setMessage(details.toString()).show();
     }
     private void extensionOperation(String url,String expectedId){
         if(extensionBusy)return;extensionBusy=true;
