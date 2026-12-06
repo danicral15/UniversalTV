@@ -120,6 +120,7 @@ public class MainActivity extends Activity {
         add(content,text(label(section),tv?26:23,WHITE,true));if(demoMode())add(content,text("LABORATORIO · 1.200 fichas ficticias · 3 proveedores simulados · vídeos abiertos de prueba",13,BLUE,true));if(section.equals("servers")){servers();return;}if(section.equals("settings")){settings();return;}if(section.equals("websites")){websites();return;}
         if(section.equals("all")||section.equals("movies")||section.equals("series")||section.startsWith("platform:"))add(content,btn("Explorar por plataforma",this::platformDialog));
         if(!demoMode()&&(section.equals("movies")||section.equals("series")))add(content,btn("Tendencias, estrenos y géneros",()->tmdbExploreMenu(section)));
+        if(!demoMode()&&section.equals("movies"))add(content,btn("Cine abierto · buscar vídeos",()->archiveCinemaDialog(query)));
         if(section.equals("all")&&query.trim().isEmpty()&&!demoMode())platformStrip();
         if(section.startsWith("platform:")){LinearLayout kinds=horizontal();String[] ids={"all","movies","series"},titles={"Todo","Películas","Series"};for(int i=0;i<ids.length;i++){final String kind=ids[i];Button b=btn((platformKind.equals(kind)?"✓ ":"")+titles[i],()->{platformKind=kind;page=0;render();});kinds.addView(b,new LinearLayout.LayoutParams(0,-2,1));}add(content,kinds);}
         if(!searchStatus.isEmpty())add(content,text(searchStatus,11,MUTED,false));
@@ -132,6 +133,25 @@ public class MainActivity extends Activity {
         for(int i=0;i<batch.size();i+=columns){LinearLayout row=horizontal();row.setGravity(Gravity.TOP);for(int j=0;j<columns;j++){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMargins(dp(3),0,dp(3),0);if(i+j<batch.size())row.addView(posterTile(batch.get(i+j),tv?180:150),p);else row.addView(new View(this),p);}add(content,row);}
         LinearLayout pages=horizontal();if(page>0)pages.addView(btn("Anterior",()->{page--;render();}));if(end<localCount||(page+1)*40<count)pages.addView(btn("Siguiente",()->{page++;render();}));add(content,pages);}
     private void platformStrip(){add(content,text("Plataformas",18,WHITE,true));HorizontalScrollView sc=new HorizontalScrollView(this);sc.setHorizontalScrollBarEnabled(false);LinearLayout row=horizontal();for(int i=0;i<AddonCatalog.PLATFORM_IDS.length;i++){final String id=AddonCatalog.PLATFORM_IDS[i];Button b=btn(AddonCatalog.PLATFORM_NAMES[i],()->navigate("platform:"+id));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(tv?155:132),-2);p.rightMargin=dp(8);row.addView(b,p);}sc.addView(row);add(content,sc);}
+    private void archiveCinemaDialog(String initial){
+        EditText term=new EditText(this);term.setSingleLine(true);term.setHint("Título (vacío para explorar)");term.setText(initial);
+        new AlertDialog.Builder(this).setTitle("Cine abierto · Internet Archive").setMessage("Consulta películas con licencia abierta declarada y archivos de vídeo públicos.").setView(term).setNegativeButton("Cancelar",null).setPositiveButton("Buscar",(d,w)->archiveCinemaPage(term.getText().toString(),1)).show();
+    }
+    private void archiveCinemaPage(String term,int number){
+        ProgressDialog progress=new ProgressDialog(this);progress.setMessage("Buscando y comprobando fuentes de vídeo…");progress.setCancelable(true);
+        java.util.concurrent.atomic.AtomicBoolean canceled=new java.util.concurrent.atomic.AtomicBoolean();
+        progress.setOnCancelListener(d->canceled.set(true));progress.show();
+        metadataIo.execute(()->{try{
+            List<Catalog.Entry> entries=ArchiveCinemaSearch.query(term,number,url->{if(canceled.get())throw new InterruptedException();return engine.get(url);});
+            runOnUiThread(()->{if(isDestroyed()||canceled.get())return;progress.dismiss();
+                String[] labels=new String[entries.size()];for(int i=0;i<labels.length;i++)labels[i]=entries.get(i).title+" · "+entries.get(i).year;
+                AlertDialog.Builder dialog=new AlertDialog.Builder(this).setTitle("Cine abierto · página "+number).setNegativeButton("Volver",(d,w)->{if(number>1)archiveCinemaPage(term,number-1);else archiveCinemaDialog(term);});
+                if(entries.isEmpty())dialog.setMessage("Sin archivos con licencia y formato admitidos en esta página.");
+                else dialog.setItems(labels,(d,w)->detail(entries.get(w)));
+                if(number<100)dialog.setPositiveButton("Siguiente",(d,w)->archiveCinemaPage(term,number+1));dialog.show();
+            });
+        }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&!canceled.get()){progress.dismiss();toast("Internet Archive no disponible. Comprueba la conexión.");}});}});
+    }
     private void tmdbExploreMenu(String cat){
         String key=prefs.getString("tmdbKey","");
         if(key.isEmpty()){new AlertDialog.Builder(this).setTitle("Explorar TMDB").setMessage("Configura tu clave API personal de TMDB para consultar tendencias, estrenos y géneros.").setNegativeButton("Cancelar",null).setPositiveButton("Configurar",(d,w)->keyDialog("tmdbKey","TMDB")).show();return;}

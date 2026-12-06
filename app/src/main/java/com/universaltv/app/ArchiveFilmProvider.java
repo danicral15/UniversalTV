@@ -18,6 +18,23 @@ final class ArchiveFilmProvider {
     static boolean restricted(JSONObject o,String field){
         String s=o.optString(field,"").trim();return !s.isEmpty()&&!"false".equalsIgnoreCase(s)&&!"0".equals(s);
     }
+    static List<Catalog.Entry> discover(String identifier,String raw)throws Exception{
+        JSONObject root=new JSONObject(raw),meta=root.optJSONObject("metadata");
+        if(meta==null||!identifier.equals(meta.optString("identifier")))return Collections.emptyList();
+        String title=meta.optString("title").trim();
+        if(title.isEmpty()||title.length()>300)return Collections.emptyList();
+        JSONArray files=root.optJSONArray("files");if(files==null)return Collections.emptyList();
+        JSONObject best=null;long bestSize=0;
+        for(int i=0;i<Math.min(files.length(),1000);i++){
+            JSONObject f=files.optJSONObject(i);if(f==null)continue;
+            String name=f.optString("name");long size=f.optLong("size",0);
+            if(!name.matches("[A-Za-z0-9_. -]{1,200}")||!name.toLowerCase(Locale.ROOT).endsWith(".mp4")||restricted(f,"private")||size<=0)continue;
+            // Prefer substantial files over preview clips; keep bounded resolution/size heuristics.
+            if(size>bestSize){best=f;bestSize=size;}
+        }
+        if(best==null)return Collections.emptyList();
+        return parse(new JSONObject().put("identifier",identifier).put("file",best.getString("name")).put("title",title),raw);
+    }
     static List<Catalog.Entry> parse(JSONObject p,String raw)throws Exception{
         JSONObject root=new JSONObject(raw),meta=root.optJSONObject("metadata");
         if(meta==null)return Collections.emptyList();
