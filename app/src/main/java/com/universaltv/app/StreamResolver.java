@@ -75,10 +75,17 @@ final class StreamResolver {
         if(type.isEmpty()&&!e.id().startsWith("addon:"))return out;
         // Crosswalk authorized identifiers, not title similarity.
         if(!id.isEmpty()&&!type.isEmpty()&&!id.equals(streamId(e))){Catalog.Entry mapped=new Catalog.Entry(e.title,e.category,e.description,e.type,e.urls,"imdb:"+id,e.poster,e.year,e.aliases,e.credit);out.addAll(local(mapped,entries));}
-        List<Future<List<Candidate>>> jobs=new ArrayList<>();
-        for(String url:manifests)jobs.add(executor.submit(()->{try{Addon a=new Addon(url,loader.get(url));String t=type,raw=id;if(e.id().startsWith("addon:")){if(!AddonCatalog.owns(e,url))return Collections.emptyList();t=AddonCatalog.rawType(e,url);raw=AddonCatalog.rawId(e,url);}if(t.isEmpty()||raw.isEmpty())return Collections.emptyList();List<Candidate> c=a.streams(t,raw,loader);status.put(url,"Consulta stream · "+c.size()+" candidatos (no verificados)");return c;}catch(Exception ex){status.put(url,"Error stream · "+ex.getClass().getSimpleName());return Collections.emptyList();}}));
+        CompletionService<List<Candidate>> completed=new ExecutorCompletionService<>(executor);List<Future<List<Candidate>>> jobs=new ArrayList<>();
+        for(String url:manifests)jobs.add(completed.submit(()->{try{Addon a=new Addon(url,loader.get(url));String t=type,raw=id;if(e.id().startsWith("addon:")){if(!AddonCatalog.owns(e,url))return Collections.emptyList();t=AddonCatalog.rawType(e,url);raw=AddonCatalog.rawId(e,url);}if(t.isEmpty()||raw.isEmpty())return Collections.emptyList();List<Candidate> c=a.streams(t,raw,loader);status.put(url,"Consulta stream · "+c.size()+" candidatos (no verificados)");return c;}catch(Exception ex){status.put(url,"Error stream · "+ex.getClass().getSimpleName());return Collections.emptyList();}}));
         long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(18);
-        for(Future<List<Candidate>> f:jobs){try{out.addAll(f.get(Math.max(1,end-System.nanoTime()),TimeUnit.NANOSECONDS));}catch(Exception ex){f.cancel(true);}}
+        try{
+            for(int i=0;i<jobs.size();i++){long remaining=end-System.nanoTime();if(remaining<=0)break;
+                Future<List<Candidate>> f=completed.poll(remaining,TimeUnit.NANOSECONDS);if(f==null)break;
+                try{out.addAll(f.get());}catch(ExecutionException|CancellationException ignored){}
+            }
+        }catch(InterruptedException ex){Thread.currentThread().interrupt();}
+        finally{for(Future<List<Candidate>> f:jobs)if(!f.isDone())f.cancel(true);}
+
         return out;
     }
 }
