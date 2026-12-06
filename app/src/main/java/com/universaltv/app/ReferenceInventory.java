@@ -31,7 +31,9 @@ final class ReferenceInventory {
             if(!seen.add(repo.toLowerCase(Locale.ROOT)))continue;
             String name=row.optString("name",repo).trim();
             if(name.isEmpty()||name.length()>120||name.matches("(?s).*[\\p{Cntrl}].*"))name=repo;
-            out.put(new JSONObject().put("name",name).put("repository",repo));
+            JSONObject clean=new JSONObject().put("name",name).put("repository",repo);
+            for(String key:new String[]{"language","license_detected","dependency_summary"}){String value=row.optString(key,"").trim();if(!value.isEmpty()&&value.length()<=160&&!value.matches("(?s).*[\\p{Cntrl}].*"))clean.put(key,value);}
+            out.put(clean);
         }
         return out;
     }

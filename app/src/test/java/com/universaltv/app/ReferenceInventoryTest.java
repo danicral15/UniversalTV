@@ -14,6 +14,10 @@ public class ReferenceInventoryTest {
     @Test public void rejectsNonRepo()throws Exception{
         try{ReferenceInventory.parse("{\"format\":\"UniversalTV-ProviderRegistry\",\"schema\":3,\"providers\":[{\"repository\":\"https://other.example/demo\"}]}");fail();}catch(java.io.IOException expected){}
     }
+    @Test public void preservesDocumentaryMetadataOnly()throws Exception{
+        JSONArray out=ReferenceInventory.parse("{\"format\":\"UniversalTV-ReferenceInventory\",\"schema\":1,\"repositories\":[{\"repository_url\":\"https://github.com/example/demo\",\"license_detected\":\"MIT\",\"language\":\"Java\",\"enabled\":true}]}");
+        assertEquals("MIT",out.getJSONObject(0).getString("license_detected"));assertFalse(out.getJSONObject(0).has("enabled"));
+    }
     @Test public void deduplicates()throws Exception{
         JSONArray out=ReferenceInventory.parse("{\"format\":\"UniversalTV-ProviderRegistry\",\"schema\":3,\"providers\":[{\"repository\":\"example/demo\"},{\"repository\":\"Example/Demo\"}]}");
         assertEquals(1,out.length());

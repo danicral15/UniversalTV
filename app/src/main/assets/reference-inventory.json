@@ -1,0 +1,137 @@
+{
+  "format": "UniversalTV-ReferenceInventory",
+  "schema": 1,
+  "description": "Inventario documental de 13 referencias consultadas. No instala ni ejecuta código. Se excluyó kkphim-crawler por HTTP 404.",
+  "repositories": [
+    {
+      "name": "Moviebox-API",
+      "repository_url": "https://github.com/walterwhite-69/Moviebox-API",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "MIT",
+      "archived": true,
+      "dependency_summary": "FastAPI y uvicorn"
+    },
+    {
+      "name": "vidstream-api",
+      "repository_url": "https://github.com/WBRK-dev/vidstream-api",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "TypeScript",
+      "license_detected": "MIT (GitHub); ISC (package.json)",
+      "archived": false,
+      "dependency_summary": "Node.js, Express"
+    },
+    {
+      "name": "AnigoScraper",
+      "repository_url": "https://github.com/Zayrix-bit/AnigoScraper",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python y JavaScript",
+      "license_detected": "No detectada",
+      "archived": true,
+      "dependency_summary": "Flask; licencia pendiente"
+    },
+    {
+      "name": "m3u8-downloader",
+      "repository_url": "https://github.com/tekintian/m3u8-downloader",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "No detectada",
+      "archived": false,
+      "dependency_summary": "PyQt5, aiohttp; licencia pendiente"
+    },
+    {
+      "name": "torrent-search-mcp",
+      "repository_url": "https://github.com/philogicae/torrent-search-mcp",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "MIT",
+      "archived": false,
+      "dependency_summary": "FastMCP, FastAPI"
+    },
+    {
+      "name": "magnet_fix",
+      "repository_url": "https://github.com/poouo/magnet_fix",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "MIT",
+      "archived": false,
+      "dependency_summary": "FastAPI, MySQL"
+    },
+    {
+      "name": "nyaa-wrapper",
+      "repository_url": "https://github.com/diogux/nyaa-wrapper",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "TypeScript",
+      "license_detected": "ISC",
+      "archived": false,
+      "dependency_summary": "Node.js >=20.18.1"
+    },
+    {
+      "name": "openclaw-mcp-iptorrents-v2",
+      "repository_url": "https://github.com/hubbertj/openclaw-mcp-iptorrents-v2",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "No detectada",
+      "archived": false,
+      "dependency_summary": "Python >=3.11; licencia pendiente"
+    },
+    {
+      "name": "tlapi",
+      "repository_url": "https://github.com/moistari/tlapi",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Go",
+      "license_detected": "MIT",
+      "archived": false,
+      "dependency_summary": "Go 1.24.3"
+    },
+    {
+      "name": "Tele",
+      "repository_url": "https://github.com/tjmovie/Tele",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "MIT",
+      "archived": false,
+      "dependency_summary": "Redis, MongoDB, bot"
+    },
+    {
+      "name": "YYeTsBot",
+      "repository_url": "https://github.com/xuexiangood/YYeTsBot",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "MIT",
+      "archived": false,
+      "dependency_summary": "Redis, MongoDB, bot"
+    },
+    {
+      "name": "YYeTsBot",
+      "repository_url": "https://github.com/tgbot-collection/YYeTsBot",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "Python",
+      "license_detected": "MIT",
+      "archived": false,
+      "dependency_summary": "Redis, MongoDB, bot"
+    },
+    {
+      "name": "awesome-piracy",
+      "repository_url": "https://github.com/Igglybuff/awesome-piracy",
+      "status": "metadata_reviewed_not_integrated",
+      "enabled": false,
+      "language": "HTML",
+      "license_detected": "CC0-1.0",
+      "archived": true,
+      "dependency_summary": "Directorio documental"
+    }
+  ]
+}

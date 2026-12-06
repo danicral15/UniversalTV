@@ -227,15 +227,16 @@ public class MainActivity extends Activity {
     private void extensionsDialog(){
         if(extensionBusy){toast("Operación de extensión en curso");return;}
         List<ExtensionManager.Installed> items=extensions.list();
-        String[] choices=new String[items.size()+5];choices[0]="+ Instalar desde URL HTTPS";choices[1]="+ Instalar archivo JSON local";choices[2]="+ Pegar paquete JSON";choices[3]="+ Instalar muestra incluida";choices[4]="Consultar inventario de referencias";
-        for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+5]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
+        String[] choices=new String[items.size()+6];choices[0]="+ Instalar desde URL HTTPS";choices[1]="+ Instalar archivo JSON local";choices[2]="+ Pegar paquete JSON";choices[3]="+ Instalar muestra incluida";choices[4]="Consultar inventario de referencias";choices[5]="Cargar inventario incluido (13)";
+        for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+6]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
         new AlertDialog.Builder(this).setTitle("Gestor de extensiones").setItems(choices,(d,w)->{
             if(w==0){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("https://proveedor.example/extension.json");new AlertDialog.Builder(this).setTitle("Instalar extensión compatible").setMessage("Paquetes autorizados: JSON o transformación JavaScript aislada, sin red ni acceso a archivos.").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->extensionOperation(input.getText().toString().trim(),null)).show();return;}
             if(w==1){pickLocalExtension();return;}
             if(w==2){pasteLocalExtension();return;}
             if(w==3){new AlertDialog.Builder(this).setTitle("Muestra incluida").setMessage("Instala un vídeo público de prueba, sin descargar archivos de configuración. No incluye repositorios externos.").setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->runLocalInstall(()->LocalExtensionInput.sample())).show();return;}
             if(w==4){showReferenceInventory();return;}
-            ExtensionManager.Installed x=items.get(w-5);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar","Revisar dependencias"};
+            if(w==5){new AlertDialog.Builder(this).setTitle("Inventario incluido").setMessage("Sustituye el inventario local por las 13 referencias revisadas. No instala proveedores.").setNegativeButton("Cancelar",null).setPositiveButton("Cargar",(a,b)->runLocalInstall(()->{try(InputStream in=getAssets().open("reference-inventory.json")){return ProviderEngine.read(in,ExtensionPackage.MAX_BYTES);}})).show();return;}
+            ExtensionManager.Installed x=items.get(w-6);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar","Revisar dependencias"};
             new AlertDialog.Builder(this).setTitle(x.pkg.name+" · v"+x.pkg.version).setItems(actions,(a,b)->{
                 if(b==1){if(x.source.startsWith("local:")){toast("Selecciona el nuevo JSON desde Instalar archivo local");pickLocalExtension();}else extensionOperation(x.source,x.pkg.id);return;}
                 if(b==3){extensionDependencies(x);return;}
@@ -282,7 +283,7 @@ public class MainActivity extends Activity {
             org.json.JSONArray refs=new org.json.JSONArray(prefs.getString("referenceInventory","[]"));
             if(refs.length()==0){new AlertDialog.Builder(this).setTitle("Inventario de referencias").setMessage("Aún no hay referencias guardadas. Importa un inventario JSON local.").setPositiveButton("Cerrar",null).show();return;}
             String[] labels=new String[refs.length()];
-            for(int i=0;i<refs.length();i++)labels[i]=refs.getJSONObject(i).getString("name")+" · Solo referencia";
+            for(int i=0;i<refs.length();i++){org.json.JSONObject r=refs.getJSONObject(i);labels[i]=r.getString("name")+" · "+r.optString("license_detected","Licencia no revisada")+" · Solo referencia";}
             new AlertDialog.Builder(this).setTitle("Inventario: "+refs.length()+" referencias").setItems(labels,null).setNeutralButton("Borrar inventario",(a,b)->new AlertDialog.Builder(this).setMessage("¿Borrar las referencias guardadas?").setNegativeButton("Cancelar",null).setPositiveButton("Borrar",(c,d)->{prefs.edit().remove("referenceInventory").apply();extensionsDialog();}).show()).setPositiveButton("Cerrar",null).show();
         }catch(Exception e){toast("No se pudo leer el inventario");}
     }
