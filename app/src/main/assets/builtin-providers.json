@@ -3494,5 +3494,235 @@
     "terms": "No comprobado",
     "checked": "2026-12-05",
     "enabled": false
+  },
+  {
+    "id": "article-stremio-torrentio",
+    "name": "Torrentio",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Torrent / Debrid; no motor P2P ni integración de servicio configurada",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-usatv",
+    "name": "USA TV",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "TV en directo; fuentes y disponibilidad no comprobadas",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-cyberflix",
+    "name": "Cyberflix Catalog",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Catálogo; instancia pública de ElfHosted retirada",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-annatar",
+    "name": "Annatar",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Torrent / Debrid; no integrado",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-orion",
+    "name": "Orion",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Indexador; requiere configuración de cuenta",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-trakt",
+    "name": "Trakt TV",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Listas y seguimiento; requiere autenticación; no reproduce",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-comet",
+    "name": "Comet",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Torrent / Debrid; no integrado",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-mediafusion",
+    "name": "MediaFusion",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series",
+      "tv"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Agregador; configuración y transporte no integrados",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-brazuca",
+    "name": "Brazuca Torrents",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Torrent; no motor P2P",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
+  },
+  {
+    "id": "article-stremio-streaming",
+    "name": "Streaming Catalogs",
+    "url": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "type": "reference",
+    "categories": [
+      "movies",
+      "series"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 0,
+    "status": "Catálogo activo en cliente Stremio; no entrega vídeo por sí mismo",
+    "playback": "Ver estado del cliente Stremio; referencia no descargada como M3U",
+    "provenance": "https://www.rapidseedbox.com/es/blog/best-stremio-addons",
+    "terms": "Referencia documental",
+    "checked": "2026-12-05",
+    "enabled": false
   }
 ]

@@ -52,6 +52,7 @@ public class MainActivity extends Activity {
         try{org.json.JSONObject o=new org.json.JSONObject(prefs.getString("subscriptions","{}"));Iterator<String> it=o.keys();while(it.hasNext()){String k=it.next();if(Catalog.valid(k))subscriptions.put(k,o.getString(k));}}catch(Exception ignored){}
         seedPrototypeAddons();
         seedRegionalCatalog();
+        seedArticleCatalogs();
         if(!prefs.getBoolean("openFilmAddonSeeded",false)){addonManifests.add(OpenFilmAddon.MANIFEST);storeAddons();prefs.edit().putBoolean("openFilmAddonSeeded",true).apply();}
         showHome();
         handler.postDelayed(periodic,30*60*1000L);
@@ -64,6 +65,13 @@ public class MainActivity extends Activity {
         for(String u:active)addonManifests.add(u);
         for(String u:inactive)if(addonManifests.add(u))disabled.add(u);
         prefs.edit().putStringSet("addonManifests",new HashSet<>(addonManifests)).putStringSet("disabled",new HashSet<>(disabled)).putBoolean("prototypeAddonsSeededV1",true).apply();
+    }
+    private void seedArticleCatalogs(){
+        if(prefs.getBoolean("articleCatalogsSeededV1",false))return;
+        // Keep user disable choices. Catalogs are metadata, not a promise of playback.
+        addonManifests.add("https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json");
+        addonManifests.add("https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json");
+        storeAddons();prefs.edit().putBoolean("articleCatalogsSeededV1",true).apply();
     }
     private void seedRegionalCatalog(){if(prefs.getBoolean("regionalCatalogSeededV1",false))return;addonManifests.add("https://5cfe2edf73d5-omnicatalogs.baby-beamup.club/CO_es_sorts-pop_nfx_dnp_prv_hbm_atp_global/manifest.json");storeAddons();prefs.edit().putBoolean("regionalCatalogSeededV1",true).apply();}
     private int dp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
