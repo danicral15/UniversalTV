@@ -13,7 +13,7 @@ final class TmdbExplore {
     }
     private static String auth(String key)throws Exception{
         if(key==null||key.trim().isEmpty())throw new IllegalArgumentException("Clave requerida");
-        return "api_key="+ProviderEngine.enc(key)+"&language=es-MX";
+        return "api_key="+ProviderEngine.enc(key)+"&language=es-ES";
     }
     static String genreUrl(String category,String key)throws Exception{
         return BASE+"genre/"+kind(category)+"/list?"+auth(key);
