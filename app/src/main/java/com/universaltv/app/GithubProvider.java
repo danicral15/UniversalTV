@@ -34,9 +34,10 @@ final class GithubProvider {
     }
     static Found discover(String input,ProviderEngine.Loader loader)throws Exception{
         String base=prefix(input);
+        boolean received=false; int missing=0; Exception failure=null;
         for(String filename:Arrays.asList("universaltv.json","manifest.json")){
             String url=base+filename;String raw;
-            try{raw=loader.load(url);}catch(Exception e){continue;}
+            try{raw=loader.load(url);received=true;}catch(Exception e){if("HTTP 404".equals(e.getMessage()))missing++;else failure=e;continue;}
             JSONObject obj;
             try{obj=new JSONObject(raw);}catch(Exception e){continue;}
             if(!"UniversalTV".equals(obj.optString("format")))continue;
@@ -44,6 +45,8 @@ final class GithubProvider {
             if(rows.isEmpty())throw new IOException("El proveedor no contiene fichas compatibles");
             return new Found(url,rows);
         }
+        if(failure!=null)throw new IOException("No se pudo completar la consulta de manifiestos",failure);
+        if(!received&&missing==2)throw new IOException("No se encontraron los manifiestos requeridos (HTTP 404)");
         throw new IOException("No se encontró un manifiesto UniversalTV compatible");
     }
 }

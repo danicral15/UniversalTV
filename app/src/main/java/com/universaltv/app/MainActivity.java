@@ -176,7 +176,7 @@ public class MainActivity extends Activity {
                     UniversalImport.Found result=UniversalImport.detect(u,category,engine::get);
                     if(result.kind.equals("extension")){extensions.install(result.url,null);installed++;report.add(result.label+" · instalado, inactivo");}
                     else{received.put(result.url,result);report.add(result.label+" · "+(result.kind.equals("addon")?"registrado, activación manual":result.rows.size()+" fichas"));}
-                }catch(Exception ex){String host="Enlace";try{host=java.net.URI.create(u).getHost();}catch(Exception ignored){}report.add(host+" · no importado ("+ex.getClass().getSimpleName()+")");}
+                }catch(Exception ex){report.add(ImportDiagnostic.label(u)+" · "+ImportDiagnostic.reason(ex));}
             }
             final int count=installed;
             runOnUiThread(()->{if(isDestroyed())return;busy=false;extensionBusy=false;
