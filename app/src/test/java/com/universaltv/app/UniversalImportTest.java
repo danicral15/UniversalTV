@@ -3,7 +3,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 public class UniversalImportTest {
     @Test public void directDoesNotFetch()throws Exception{
-        UniversalImport.Found f=UniversalImport.detect("https://example.org/movie.m3u8","movies",u->{throw new AssertionError();});
+        UniversalImport.Found f=UniversalImport.detect("https://example.org/movie.mp4","movies",u->{throw new AssertionError();});
         assertEquals("direct",f.kind);assertEquals(1,f.rows.size());
     }
     @Test public void listDetection()throws Exception{
@@ -19,5 +19,23 @@ public class UniversalImportTest {
     }
     @Test public void rejectsPlainHttp()throws Exception{
         try{UniversalImport.detect("http://example.org/list.m3u","tv",u->{throw new AssertionError();});fail();}catch(java.io.IOException expected){}
+    }
+    @Test public void hlsMasterIsOnePlayableSource()throws Exception{
+        String url="https://example.org/master.m3u8";
+        UniversalImport.Found f=UniversalImport.detect(url,"movies",u->"#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=1600000\nhigh.m3u8\n");
+        assertEquals("direct",f.kind);assertEquals(1,f.rows.size());assertEquals(url,f.rows.get(0).urls.get(0));
+        assertTrue(f.rows.get(0).description.contains("2 variantes"));
+    }
+    @Test public void m3u8CatalogIsNotMistakenForHls()throws Exception{
+        UniversalImport.Found f=UniversalImport.detect("https://example.org/channels.m3u8","tv",u->"#EXTM3U\n#EXTINF:-1,Uno\nhttps://example.org/uno.m3u8\n#EXTINF:-1,Dos\nhttps://example.org/dos.m3u8\n");
+        assertEquals("tv",f.kind);assertEquals(2,f.rows.size());
+    }
+    @Test public void hlsSegmentsAreNotCatalogEntries(){
+        String url="https://example.org/stream";
+        java.util.List<Catalog.Entry> rows=Catalog.parseM3u("#EXTM3U\n#EXT-X-MAP:URI=\"init.mp4\"\n#EXTINF:5,\nsegment.m4s\n","movies",url);
+        assertEquals(1,rows.size());assertEquals(url,rows.get(0).urls.get(0));
+    }
+    @Test public void htmlWithM3u8SuffixIsRejected()throws Exception{
+        try{UniversalImport.detect("https://example.org/blocked.m3u8","movies",u->"<html>Access denied</html>");fail();}catch(java.io.IOException expected){}
     }
 }

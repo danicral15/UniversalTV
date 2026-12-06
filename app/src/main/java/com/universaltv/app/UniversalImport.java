@@ -17,11 +17,17 @@ final class UniversalImport {
             GithubProvider.Found r=GithubProvider.discover(u,loader);
             return new Found("github-manifest",r.url,host,r.entries);
         }
-        if(path.matches(".*\\.(mp4|webm|mpd|mp3|aac|m4a|m3u8)$")){
+        if(path.matches(".*\\.(mp4|webm|mpd|mp3|aac|m4a)$")){
             return new Found("direct",u,host,Collections.singletonList(new Catalog.Entry("Fuente · "+host,category,"Enlace multimedia declarado","media",Collections.singletonList(u))));
         }
         String raw=loader.load(u).trim().replace("\uFEFF","");
-        if(raw.startsWith("#EXTM3U"))return checked(category,u,host,Catalog.parseM3u(raw,category,u));
+        if(raw.startsWith("#EXTM3U")){
+            if(MediaProbe.detect("",raw.getBytes(java.nio.charset.StandardCharsets.UTF_8))==MediaProbe.Kind.HLS){
+                String info=MediaProbe.manifestInfo(MediaProbe.Kind.HLS,raw.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                return new Found("direct",u,host+" · HLS",Collections.singletonList(new Catalog.Entry("Transmisión HLS · "+host,category,info+" · reproducción no verificada","media",Collections.singletonList(u))));
+            }
+            return checked(category,u,host,Catalog.parseM3u(raw,category,u));
+        }
         if(raw.startsWith("["))return checked(category,u,host,Catalog.parseJson(raw));
         if(raw.startsWith("{")){
             JSONObject obj=new JSONObject(raw);String format=obj.optString("format");

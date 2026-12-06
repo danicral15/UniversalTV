@@ -50,7 +50,7 @@ final class Catalog {
     static List<Entry> parseM3u(String raw,String category,String base){
         List<Entry> out=new ArrayList<>();String name=null, channelId="", logo="",group="",country="";
         if(!raw.trim().replace("\uFEFF","").startsWith("#EXTM3U"))return out;
-        if(raw.contains("#EXT-X-TARGETDURATION")||raw.contains("#EXT-X-STREAM-INF")||raw.contains("#EXT-X-MEDIA-SEQUENCE")||raw.contains("#EXT-X-VERSION")){
+        if(MediaProbe.detect("",raw.getBytes(java.nio.charset.StandardCharsets.UTF_8))==MediaProbe.Kind.HLS){
             if(validMedia(base))out.add(new Entry("Transmisión HLS",category,"Fuente importada","media",Collections.singletonList(base)));return out;
         }
         for(String l:raw.split("\\r?\\n")){String s=l.trim().replace("\uFEFF","");if(s.isEmpty())continue;
