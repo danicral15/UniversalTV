@@ -92,6 +92,7 @@ final class ProviderEngine implements AutoCloseable {
     }
     static List<Catalog.Entry> manifest(String raw,String url,Loader loader)throws Exception{
         JSONObject o=new JSONObject(raw);int schema=o.optInt("schema",0);
+        if(schema==3)return JsonApiCatalog.load(o,url,loader);
         if((schema!=1&&schema!=2)||o.optInt("version",0)<1||!"UniversalTV".equals(value(o,"format"))||value(o,"name").trim().isEmpty()||value(o,"rights").trim().isEmpty())throw new IOException("Manifiesto incompatible o sin declaración de derechos");
         Set<String> targets=new LinkedHashSet<>();
         if(schema==1)targets.add(catalogTarget(url,value(o,"catalog")));
