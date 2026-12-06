@@ -86,6 +86,20 @@ final class ExtensionManager {
             Map<String,Installed> next=new LinkedHashMap<>(installed);next.put(p.id,new Installed(p,source,old!=null&&old.enabled));persist(next);
         }
     }
+    /** Local schema-1 data-only packages. */
+    void installLocal(String raw)throws Exception{
+        ExtensionPackage declared=ExtensionPackage.parse(raw);
+        ExtensionPackage p=ExtensionPackage.parse(validateIsolated(declared.encode()));
+        String source="local:"+p.id;
+        synchronized(this){
+            Installed old=installed.get(p.id);
+            if(old!=null&&(!source.equals(old.source)||p.version<=old.pkg.version))throw new IOException("Origen distinto o versión local no superior");
+            if(old==null&&installed.size()>=24)throw new IOException("Límite de extensiones instaladas");
+            Map<String,Installed> next=new LinkedHashMap<>(installed);
+            next.put(p.id,new Installed(p,source,old!=null&&old.enabled));
+            persist(next);
+        }
+    }
     private String validateIsolated(String raw)throws Exception{
         if(Looper.myLooper()==Looper.getMainLooper())throw new IOException("Validación fuera del hilo principal");
         HandlerThread thread=new HandlerThread("extension-validation");thread.start();
