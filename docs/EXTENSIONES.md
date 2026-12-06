@@ -28,3 +28,30 @@ Ejemplo de paquete de una biblioteca educativa propia (URL ficticia):
 }
 ```
 Se puede usar producer=go o node para identificar el servidor productor; no ejecuta ese lenguaje. No hay descarga ni instalación de repositorios arbitrarios. El gestor no importa extractores de sitios protegidos o rastreadores de contenido no autorizado. Se añaden pruebas unitarias; pendiente CI y pruebas del aislamiento en Android físico.
+
+## Extensiones JavaScript aisladas (schema 2)
+
+El mismo gestor acepta ahora una transformación JavaScript declarada dentro del paquete. Se ejecuta durante la instalación o actualización exclusivamente dentro del servicio Android aislado, mediante Rhino interpretado, sin objetos Java, API de red, Node.js, sistema de archivos, imports o ejecución de procesos. Se guarda el catálogo normalizado schema 1, no el script. Los destinos de vídeo e imágenes deben figurar previamente en la entrada; no se permite generar otros destinos. El script transforma datos de una fuente autorizada, no es un extractor web. Hay límites de tamaño, instrucciones, tiempo y profundidad de pila; no se garantiza un límite estricto de memoria en Rhino.
+
+Ejemplo de prueba (enlace ficticio):
+```json
+{
+  "format": "UniversalTV-Extension",
+  "schema": 2,
+  "id": "educacion.javascript",
+  "name": "Biblioteca educativa",
+  "rights": "Contenido propio",
+  "producer": "javascript",
+  "version": 1,
+  "input": [
+    {
+      "id": "clase1",
+      "name": "Clase 1",
+      "video": "https://example.org/clase.mp4"
+    }
+  ],
+  "script": "return input.map(function(x){return {id:x.id,title:x.name,category:'documentaries',urls:[x.video]};});"
+}
+```
+
+No hay instalación arbitraria de repositorios GitHub, motores Node.js/Go nativos ni gestor npm/pip/go. No se integran extractores que eluden controles de acceso. Compilación y pruebas de dispositivo pendientes.

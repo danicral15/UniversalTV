@@ -181,10 +181,10 @@ public class MainActivity extends Activity {
     private void extensionsDialog(){
         if(extensionBusy){toast("Operación de extensión en curso");return;}
         List<ExtensionManager.Installed> items=extensions.list();
-        String[] choices=new String[items.size()+1];choices[0]="+ Instalar paquete JSON HTTPS";
+        String[] choices=new String[items.size()+1];choices[0]="+ Instalar extensión JSON / JavaScript";
         for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+1]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
         new AlertDialog.Builder(this).setTitle("Gestor de extensiones").setItems(choices,(d,w)->{
-            if(w==0){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("https://proveedor.example/extension.json");new AlertDialog.Builder(this).setTitle("Instalar extensión declarativa").setMessage("Paquetes de datos de fuentes autorizadas. No ejecuta código descargado.").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->extensionOperation(input.getText().toString().trim(),null)).show();return;}
+            if(w==0){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("https://proveedor.example/extension.json");new AlertDialog.Builder(this).setTitle("Instalar extensión compatible").setMessage("Paquetes autorizados: JSON o transformación JavaScript aislada, sin red ni acceso a archivos.").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->extensionOperation(input.getText().toString().trim(),null)).show();return;}
             ExtensionManager.Installed x=items.get(w-1);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar"};
             new AlertDialog.Builder(this).setTitle(x.pkg.name+" · v"+x.pkg.version).setItems(actions,(a,b)->{
                 if(b==1){extensionOperation(x.source,x.pkg.id);return;}

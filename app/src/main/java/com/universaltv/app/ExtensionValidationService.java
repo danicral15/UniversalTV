@@ -8,7 +8,7 @@ public final class ExtensionValidationService extends Service {
     private final Messenger endpoint=new Messenger(new Handler(Looper.getMainLooper(),msg->{
         if(msg.what!=1||msg.replyTo==null)return true;
         Bundle result=new Bundle();
-        try{result.putString("package",ExtensionPackage.parse(msg.getData().getString("package","")).encode());}
+        try{result.putString("package",ExtensionScript.normalize(msg.getData().getString("package","")));}
         catch(Exception e){result.putString("error","Paquete rechazado");}
         Message answer=Message.obtain(null,2);answer.setData(result);
         try{msg.replyTo.send(answer);}catch(RemoteException ignored){}

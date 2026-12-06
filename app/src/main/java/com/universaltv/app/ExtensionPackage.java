@@ -18,7 +18,7 @@ final class ExtensionPackage {
     static ExtensionPackage parse(String raw)throws Exception{
         if(raw.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>MAX_BYTES)throw new IOException("Paquete demasiado grande");
         JSONObject o=new JSONObject(raw);String id=o.getString("id"),name=o.getString("name").trim(),rights=o.getString("rights").trim(),producer=o.optString("producer","json");int version=o.getInt("version");
-        if(!"UniversalTV-Extension".equals(o.optString("format"))||o.optInt("schema")!=1||!validId(id)||name.isEmpty()||name.length()>120||rights.isEmpty()||rights.length()>500||version<1||!Arrays.asList("json","node","go","python","java").contains(producer))throw new IOException("Manifiesto incompatible");
+        if(!"UniversalTV-Extension".equals(o.optString("format"))||o.optInt("schema")!=1||!validId(id)||name.isEmpty()||name.length()>120||rights.isEmpty()||rights.length()>500||version<1||!Arrays.asList("json","node","go","python","java","javascript").contains(producer))throw new IOException("Manifiesto incompatible");
         Iterator<String> keys=o.keys();Set<String> allowed=new HashSet<>(Arrays.asList("format","schema","id","name","rights","producer","version","dependencies","entries"));
         while(keys.hasNext())if(!allowed.contains(keys.next()))throw new IOException("Campo de paquete no admitido");
         JSONObject d=o.optJSONObject("dependencies");Map<String,Integer> deps=new LinkedHashMap<>();
