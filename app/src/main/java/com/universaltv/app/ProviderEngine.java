@@ -48,13 +48,15 @@ final class ProviderEngine implements AutoCloseable {
     }
     static List<Catalog.Entry> sports(String raw)throws Exception{JSONArray a=new JSONObject(raw).optJSONArray("events");List<Catalog.Entry> out=new ArrayList<>();if(a==null)return out;for(int i=0;i<a.length();i++){JSONObject o=a.getJSONObject(i);String name=value(o,"strEvent"),id=value(o,"idEvent");if(name.isEmpty()||id.isEmpty())continue;String when=value(o,"strTimestamp");try{SimpleDateFormat in=new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss",Locale.US);in.setTimeZone(TimeZone.getTimeZone("UTC"));SimpleDateFormat fmt=new SimpleDateFormat("dd/MM HH:mm 'Colombia'",Locale.US);fmt.setTimeZone(TimeZone.getTimeZone("America/Bogota"));when=fmt.format(in.parse(when));}catch(Exception e){when="Fecha del proveedor: "+value(o,"dateEvent")+" · hora local no confirmada";}out.add(meta(name,"football",value(o,"strLeague")+" · "+when+" · "+value(o,"strStatus"),"sportsdb:"+id,value(o,"strThumb"),"",value(o,"strHomeTeam")+" "+value(o,"strAwayTeam"),"TheSportsDB · sin derechos de transmisión incluidos"));}return out;}
     static String ext(JSONObject o,String k){return o==null?"":value(o.optJSONObject(k),"value");}
-    static List<Catalog.Entry> commons(String raw)throws Exception{
+    static List<Catalog.Entry> commons(String raw)throws Exception{return commons(raw,"documentaries");}
+    static List<Catalog.Entry> commons(String raw,String category)throws Exception{
+        if(!Arrays.asList("movies","documentaries").contains(category))throw new IOException("Categoría Commons no admitida");
         List<Catalog.Entry> out=new ArrayList<>();JSONObject q=new JSONObject(raw).optJSONObject("query");if(q==null)return out;JSONArray pages=q.optJSONArray("pages");if(pages==null)return out;
         for(int i=0;i<pages.length();i++){JSONObject p=pages.getJSONObject(i);JSONArray infos=p.optJSONArray("imageinfo");if(infos==null||infos.length()==0)continue;JSONObject info=infos.getJSONObject(0), m=info.optJSONObject("extmetadata");String url=value(info,"url"),mime=value(info,"mime"),license=ext(m,"LicenseShortName"),licenseUrl=ext(m,"LicenseUrl"),artist=clean(ext(m,"Artist")),page=value(info,"descriptionurl");
             if(!Catalog.valid(url)||!"upload.wikimedia.org".equals(URI.create(url).getHost())||!Catalog.valid(page)||!"commons.wikimedia.org".equals(URI.create(page).getHost())||!(mime.equals("video/webm")||mime.equals("video/mp4")))continue;
             boolean cc=license.matches("CC BY(-SA)? (2\\.0|2\\.5|3\\.0|4\\.0)")&&Catalog.valid(licenseUrl)&&"creativecommons.org".equals(URI.create(licenseUrl).getHost())&&!artist.isEmpty();boolean pd=license.equals("Public domain")||license.equals("CC0");if(!cc&&!pd)continue;
             String title=value(p,"title").replaceFirst("^File:","").replaceFirst("(?i)\\.(webm|mp4)$","");String credit="Wikimedia Commons · "+artist+" · "+license+" · "+licenseUrl+" · "+page+" · sin modificaciones";
-            out.add(new Catalog.Entry(title,"documentaries",clean(ext(m,"ImageDescription")),"media",Collections.singletonList(url),"commons:"+value(p,"pageid"),value(info,"thumburl"),"","",credit));
+            out.add(new Catalog.Entry(title,category,clean(ext(m,"ImageDescription")),"media",Collections.singletonList(url),"commons:"+value(p,"pageid"),value(info,"thumburl"),"","",credit));
         }return out;
     }
     boolean canEpisodes(Catalog.Entry e){return e.id().matches("mal:[0-9]+")||e.id().matches("tvmaze:[0-9]+")||e.aliases.matches("(?s).*tvmaze-id:[0-9]+.*");}

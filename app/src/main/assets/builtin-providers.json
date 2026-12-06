@@ -1,5 +1,27 @@
 [
   {
+    "id": "commons-open-cinema",
+    "name": "Cine abierto · Blender / Commons",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3ACaminandes%20-%20Gran%20Dillama%20-%20Blender%20Foundation's%20new%20Open%20Movie.webm%7CFile%3ACoffee%20Run%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3ACosmos%20Laundromat%20-%20First%20Cycle%20-%20Official%20Blender%20Foundation%20release.webm%7CFile%3AElephants%20Dream%20(2006)%201080p24.webm%7CFile%3AHERO%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3ASpring%20-%20Blender%20Open%20Movie.webm%7CFile%3ASprite%20Fright%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3AWING%20IT!%20-%20Blender%20Open%20Movie-full%20movie.webm&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=320&iiextmetadatafilter=LicenseShortName%7CLicenseUrl%7CArtist%7CImageDescription",
+    "type": "commons-open-cinema",
+    "categories": [
+      "movies"
+    ],
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Native API; exact known open-film file titles; per-file license checked at import",
+    "playback": "Direct HTTPS MP4/WebM; playback unverified until decoded",
+    "provenance": "https://commons.wikimedia.org/wiki/Category:Blender_movies",
+    "terms": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
     "id": "biskyt",
     "name": "LegalFreeIPTVPlaylist · TV en vivo",
     "url": "https://biskyt.github.io/legalFreeIPTVplaylist/catalog.json",
