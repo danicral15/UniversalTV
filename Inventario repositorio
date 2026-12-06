@@ -1,0 +1,91 @@
+{
+  "format": "UniversalTV-ReferenceInventory",
+  "schema": 1,
+  "description": "Inventario documental de referencias proporcionadas por el usuario. No es un manifiesto instalable. No ejecuta código ni activa proveedores. Disponibilidad, licencia y compatibilidad no verificadas.",
+  "repositories": [
+    {
+      "name": "Moviebox-API",
+      "repository_url": "https://github.com/walterwhite-69/Moviebox-API",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "vidstream-api",
+      "repository_url": "https://github.com/WBRK-dev/vidstream-api",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "AnigoScraper",
+      "repository_url": "https://github.com/Zayrix-bit/AnigoScraper",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "m3u8-downloader",
+      "repository_url": "https://github.com/tekintian/m3u8-downloader",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "torrent-search-mcp",
+      "repository_url": "https://github.com/philogicae/torrent-search-mcp",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "magnet_fix",
+      "repository_url": "https://github.com/poouo/magnet_fix",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "nyaa-wrapper",
+      "repository_url": "https://github.com/diogux/nyaa-wrapper",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "openclaw-mcp-iptorrents-v2",
+      "repository_url": "https://github.com/hubbertj/openclaw-mcp-iptorrents-v2",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "tlapi",
+      "repository_url": "https://github.com/moistari/tlapi",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "kkphim-crawler",
+      "repository_url": "https://github.com/HaiAu009/kkphim-crawler",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "Tele",
+      "repository_url": "https://github.com/tjmovie/Tele",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "YYeTsBot",
+      "repository_url": "https://github.com/xuexiangood/YYeTsBot",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "YYeTsBot",
+      "repository_url": "https://github.com/tgbot-collection/YYeTsBot",
+      "status": "not_verified",
+      "enabled": false
+    },
+    {
+      "name": "awesome-piracy",
+      "repository_url": "https://github.com/Igglybuff/awesome-piracy",
+      "status": "not_verified",
+      "enabled": false
+    }
+  ]
+}
