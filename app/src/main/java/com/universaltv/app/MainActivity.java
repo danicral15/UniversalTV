@@ -227,12 +227,14 @@ public class MainActivity extends Activity {
     private void extensionsDialog(){
         if(extensionBusy){toast("Operación de extensión en curso");return;}
         List<ExtensionManager.Installed> items=extensions.list();
-        String[] choices=new String[items.size()+2];choices[0]="+ Instalar desde URL HTTPS";choices[1]="+ Instalar archivo JSON local";
-        for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+2]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
+        String[] choices=new String[items.size()+4];choices[0]="+ Instalar desde URL HTTPS";choices[1]="+ Instalar archivo JSON local";choices[2]="+ Pegar paquete JSON";choices[3]="+ Instalar muestra incluida";
+        for(int i=0;i<items.size();i++){ExtensionManager.Installed x=items.get(i);choices[i+4]=x.pkg.name+" · v"+x.pkg.version+" · "+(x.enabled?"Activo":"Inactivo");}
         new AlertDialog.Builder(this).setTitle("Gestor de extensiones").setItems(choices,(d,w)->{
             if(w==0){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("https://proveedor.example/extension.json");new AlertDialog.Builder(this).setTitle("Instalar extensión compatible").setMessage("Paquetes autorizados: JSON o transformación JavaScript aislada, sin red ni acceso a archivos.").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->extensionOperation(input.getText().toString().trim(),null)).show();return;}
             if(w==1){pickLocalExtension();return;}
-            ExtensionManager.Installed x=items.get(w-2);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar","Revisar dependencias"};
+            if(w==2){pasteLocalExtension();return;}
+            if(w==3){new AlertDialog.Builder(this).setTitle("Muestra incluida").setMessage("Instala un vídeo público de prueba, sin descargar archivos de configuración. No incluye repositorios externos.").setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->runLocalInstall(()->LocalExtensionInput.sample())).show();return;}
+            ExtensionManager.Installed x=items.get(w-4);String[] actions={x.enabled?"Desactivar":"Activar","Actualizar","Desinstalar","Revisar dependencias"};
             new AlertDialog.Builder(this).setTitle(x.pkg.name+" · v"+x.pkg.version).setItems(actions,(a,b)->{
                 if(b==1){if(x.source.startsWith("local:")){toast("Selecciona el nuevo JSON desde Instalar archivo local");pickLocalExtension();}else extensionOperation(x.source,x.pkg.id);return;}
                 if(b==3){extensionDependencies(x);return;}
@@ -247,18 +249,31 @@ public class MainActivity extends Activity {
             .setMessage("Selecciona un paquete JSON schema 1 de contenido autorizado. No admite scripts, APK ni repositorios. Para actualizar un paquete local, selecciona el mismo ID con versión superior.")
             .setNegativeButton("Cancelar",null).setPositiveButton("Seleccionar archivo",(a,b)->pick(REQUEST_LOCAL_EXTENSION)).show();
     }
+    private void pasteLocalExtension(){
+        EditText input=new EditText(this);input.setMinLines(5);input.setMaxLines(10);input.setGravity(Gravity.TOP|Gravity.START);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setHint("Paquete UniversalTV-Extension schema 1");
+        new AlertDialog.Builder(this).setTitle("Pegar JSON de extensión").setMessage("Solo paquetes declarativos compatibles de fuentes autorizadas.").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Instalar",(a,b)->{String raw=input.getText().toString();runLocalInstall(()->raw);}).show();
+    }
+    private interface LocalPackageReader{String read()throws Exception;}
     private void installLocalExtension(Uri uri){
+        runLocalInstall(()->{try(InputStream in=getContentResolver().openInputStream(uri)){
+            if(in==null)throw new IOException("No se pudo abrir el archivo");
+            return ProviderEngine.read(in,ExtensionPackage.MAX_BYTES);
+        }});
+    }
+    private void runLocalInstall(LocalPackageReader reader){
         if(extensionBusy){toast("Operación de extensión en curso");return;}
         extensionBusy=true;
         localIo.execute(()->{
-            String result;
-            try(InputStream in=getContentResolver().openInputStream(uri)){
-                if(in==null)throw new IOException("No se pudo abrir el archivo");
-                extensions.installLocal(ProviderEngine.read(in,ExtensionPackage.MAX_BYTES));
-                result="Paquete local guardado. Revisa sus dependencias y actívalo si procede.";
-            }catch(Exception e){result="No instalado: "+e.getClass().getSimpleName()+". Verifica formato, origen y versión.";}
-            final String message=result;
-            runOnUiThread(()->{if(isDestroyed())return;extensionBusy=false;saveProviderState();render();toast(message);extensionsDialog();});
+            String result;boolean success=false;
+            try{extensions.installLocal(reader.read());result="Paquete local guardado. Selecciónalo y pulsa Activar.";success=true;}
+            catch(Exception e){result=LocalExtensionInput.error(e);}
+            final String message=result;final boolean ok=success;
+            runOnUiThread(()->{if(isDestroyed())return;extensionBusy=false;saveProviderState();render();
+                if(ok){toast(message);extensionsDialog();}
+                else new AlertDialog.Builder(this).setTitle("No se instaló la extensión").setMessage(message).setPositiveButton("Cerrar",(a,b)->extensionsDialog()).show();
+            });
         });
     }
     private void extensionDependencies(ExtensionManager.Installed x){

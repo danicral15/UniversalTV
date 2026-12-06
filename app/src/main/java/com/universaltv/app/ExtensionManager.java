@@ -88,7 +88,7 @@ final class ExtensionManager {
     }
     /** Local schema-1 data-only packages. */
     void installLocal(String raw)throws Exception{
-        ExtensionPackage declared=ExtensionPackage.parse(raw);
+        ExtensionPackage declared=LocalExtensionInput.parse(raw);
         ExtensionPackage p=ExtensionPackage.parse(validateIsolated(declared.encode()));
         String source="local:"+p.id;
         synchronized(this){
