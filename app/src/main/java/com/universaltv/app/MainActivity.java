@@ -119,6 +119,7 @@ public class MainActivity extends Activity {
     private void render(){if(content==null||playing!=null||detailVisible)return;content.removeAllViews();
         add(content,text(label(section),tv?26:23,WHITE,true));if(demoMode())add(content,text("LABORATORIO · 1.200 fichas ficticias · 3 proveedores simulados · vídeos abiertos de prueba",13,BLUE,true));if(section.equals("servers")){servers();return;}if(section.equals("settings")){settings();return;}if(section.equals("websites")){websites();return;}
         if(section.equals("all")||section.equals("movies")||section.equals("series")||section.startsWith("platform:"))add(content,btn("Explorar por plataforma",this::platformDialog));
+        if(!demoMode()&&(section.equals("movies")||section.equals("series")))add(content,btn("Tendencias, estrenos y géneros",()->tmdbExploreMenu(section)));
         if(section.equals("all")&&query.trim().isEmpty()&&!demoMode())platformStrip();
         if(section.startsWith("platform:")){LinearLayout kinds=horizontal();String[] ids={"all","movies","series"},titles={"Todo","Películas","Series"};for(int i=0;i<ids.length;i++){final String kind=ids[i];Button b=btn((platformKind.equals(kind)?"✓ ":"")+titles[i],()->{platformKind=kind;page=0;render();});kinds.addView(b,new LinearLayout.LayoutParams(0,-2,1));}add(content,kinds);}
         if(!searchStatus.isEmpty())add(content,text(searchStatus,11,MUTED,false));
@@ -131,6 +132,36 @@ public class MainActivity extends Activity {
         for(int i=0;i<batch.size();i+=columns){LinearLayout row=horizontal();row.setGravity(Gravity.TOP);for(int j=0;j<columns;j++){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMargins(dp(3),0,dp(3),0);if(i+j<batch.size())row.addView(posterTile(batch.get(i+j),tv?180:150),p);else row.addView(new View(this),p);}add(content,row);}
         LinearLayout pages=horizontal();if(page>0)pages.addView(btn("Anterior",()->{page--;render();}));if(end<localCount||(page+1)*40<count)pages.addView(btn("Siguiente",()->{page++;render();}));add(content,pages);}
     private void platformStrip(){add(content,text("Plataformas",18,WHITE,true));HorizontalScrollView sc=new HorizontalScrollView(this);sc.setHorizontalScrollBarEnabled(false);LinearLayout row=horizontal();for(int i=0;i<AddonCatalog.PLATFORM_IDS.length;i++){final String id=AddonCatalog.PLATFORM_IDS[i];Button b=btn(AddonCatalog.PLATFORM_NAMES[i],()->navigate("platform:"+id));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(tv?155:132),-2);p.rightMargin=dp(8);row.addView(b,p);}sc.addView(row);add(content,sc);}
+    private void tmdbExploreMenu(String cat){
+        String key=prefs.getString("tmdbKey","");
+        if(key.isEmpty()){new AlertDialog.Builder(this).setTitle("Explorar TMDB").setMessage("Configura tu clave API personal de TMDB para consultar tendencias, estrenos y géneros.").setNegativeButton("Cancelar",null).setPositiveButton("Configurar",(d,w)->keyDialog("tmdbKey","TMDB")).show();return;}
+        if(disabled.contains("TMDB")){toast("Activa TMDB en Servidores");return;}
+        String[] labels={"Tendencias de hoy","Tendencias de la semana",cat.equals("movies")?"En cartelera":"En emisión",cat.equals("movies")?"Próximos estrenos":"Se emiten hoy","Mejor valoradas","Por género"};
+        String[] modes={"day","week","current","upcoming","top"};
+        new AlertDialog.Builder(this).setTitle(label(cat)+" · Explorar TMDB").setItems(labels,(d,w)->{if(w==5)tmdbGenres(cat);else tmdbBrowse(cat,modes[w],0,1,labels[w]);}).setNegativeButton("Cerrar",null).show();
+    }
+    private void tmdbGenres(String cat){
+        String key=prefs.getString("tmdbKey","");
+        ProgressDialog p=ProgressDialog.show(this,"TMDB","Consultando géneros…",true,false);
+        metadataIo.execute(()->{try{
+            final List<TmdbExplore.Genre> genres=TmdbExplore.genres(engine.get(TmdbExplore.genreUrl(cat,key)));
+            runOnUiThread(()->{if(isDestroyed())return;p.dismiss();String[] names=new String[genres.size()];for(int i=0;i<names.length;i++)names[i]=genres.get(i).name;
+                new AlertDialog.Builder(this).setTitle("Géneros").setItems(names,(d,w)->tmdbBrowse(cat,"genre",genres.get(w).id,1,genres.get(w).name)).setNegativeButton("Volver",(d,w)->tmdbExploreMenu(cat)).show();});
+        }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()){p.dismiss();toast("No se pudieron consultar los géneros. Comprueba la clave y la conexión.");}});}});
+    }
+    private void tmdbBrowse(String cat,String mode,int genre,int number,String title){
+        String key=prefs.getString("tmdbKey","");
+        ProgressDialog p=ProgressDialog.show(this,"TMDB","Consultando catálogo…",true,false);
+        metadataIo.execute(()->{try{
+            final TmdbExplore.Page result=TmdbExplore.parse(cat,engine.get(TmdbExplore.url(cat,mode,genre,number,key)));
+            runOnUiThread(()->{if(isDestroyed())return;p.dismiss();String[] names=new String[result.rows.size()];
+                for(int i=0;i<names.length;i++){Catalog.Entry e=result.rows.get(i);names[i]=e.title+(e.year.isEmpty()?"":" · "+e.year)+" · "+result.ratings.get(i);}
+                AlertDialog.Builder dialog=new AlertDialog.Builder(this).setTitle(title+" · Página "+number).setItems(names,(d,w)->detail(result.rows.get(w))).setNegativeButton("Volver",(d,w)->{if(number>1)tmdbBrowse(cat,mode,genre,number-1,title);else tmdbExploreMenu(cat);});
+                if(result.rows.isEmpty())dialog.setMessage("Sin fichas en esta página.");
+                if(number<result.totalPages)dialog.setPositiveButton("Siguiente",(d,w)->tmdbBrowse(cat,mode,genre,number+1,title));dialog.show();
+            });
+        }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()){p.dismiss();new AlertDialog.Builder(this).setTitle("TMDB no disponible").setMessage("Comprueba tu clave API y la conexión. No se ha añadido contenido ficticio.").setPositiveButton("Cerrar",null).show();}});}});
+    }
     private void channelFilter(){Set<String> tags=new TreeSet<>();List<Catalog.Entry> filterEntries=new ArrayList<>(all());filterEntries.addAll(storedPage("tv","",0,300,false));for(Catalog.Entry e:filterEntries)if(e.category.equals("tv"))for(String tag:e.aliases.split("\\s+"))if(tag.startsWith("group:")||tag.startsWith("country:"))tags.add(tag);List<String> values=new ArrayList<>();values.add("");values.addAll(tags);String[] names=new String[values.size()];names[0]="Todos";for(int i=1;i<names.length;i++)names[i]=values.get(i).replace("group:","Categoría: ").replace("country:","País: ").replace("_"," ");new AlertDialog.Builder(this).setTitle("Filtrar canales").setItems(names,(d,w)->{tvFilter=values.get(w);page=0;render();}).show();}
     private void hero(Catalog.Entry e){FrameLayout hero=new FrameLayout(this);hero.setBackground(bg(PANEL,0));hero.setClipToOutline(true);ImageView art=new ImageView(this);art.setScaleType(ImageView.ScaleType.CENTER_CROP);hero.addView(art,new FrameLayout.LayoutParams(-1,-1));if(!e.poster.isEmpty())loadPoster(e.poster,art);
         View shade=new View(this);shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0x3308090d,0xee08090d}));hero.addView(shade,new FrameLayout.LayoutParams(-1,-1));LinearLayout info=vertical();info.setPadding(dp(16),dp(12),dp(16),dp(12));add(info,text("DESTACADO",12,BLUE,true));add(info,text(e.title,tv?32:27,WHITE,true));add(info,text(label(e.category)+(e.year.isEmpty()?"":" · "+e.year),13,MUTED,false));Button play=btn("Ver ficha  ▶",()->detail(e));info.addView(play,new LinearLayout.LayoutParams(-2,-2));FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM);hero.addView(info,p);LinearLayout.LayoutParams h=new LinearLayout.LayoutParams(-1,dp(tv?265:240));h.bottomMargin=dp(20);content.addView(hero,h);}
