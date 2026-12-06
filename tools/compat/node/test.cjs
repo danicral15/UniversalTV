@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const catalog=require('./catalog.cjs');
+test('bounded declared package',()=>{const p=catalog();assert.equal(p.format,'UniversalTV-Extension');assert.equal(p.schema,1);assert.equal(p.producer,'node');assert.equal(p.entries.length,1);assert.equal(new URL(p.entries[0].urls[0]).protocol,'https:');assert.ok(Buffer.byteLength(JSON.stringify(p))<65536);});
