@@ -2,7 +2,7 @@
   {
     "id": "commons-open-cinema",
     "name": "Cine abierto · Blender / Commons",
-    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3ACaminandes%20-%20Gran%20Dillama%20-%20Blender%20Foundation's%20new%20Open%20Movie.webm%7CFile%3ACoffee%20Run%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3ACosmos%20Laundromat%20-%20First%20Cycle%20-%20Official%20Blender%20Foundation%20release.webm%7CFile%3AElephants%20Dream%20(2006)%201080p24.webm%7CFile%3AHERO%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3ASpring%20-%20Blender%20Open%20Movie.webm%7CFile%3ASprite%20Fright%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3AWING%20IT!%20-%20Blender%20Open%20Movie-full%20movie.webm&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=320&iiextmetadatafilter=LicenseShortName%7CLicenseUrl%7CArtist%7CImageDescription",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3ACaminandes%20-%20Gran%20Dillama%20-%20Blender%20Foundation's%20new%20Open%20Movie.webm%7CFile%3ACoffee%20Run%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3ACosmos%20Laundromat%20-%20First%20Cycle%20-%20Official%20Blender%20Foundation%20release.webm%7CFile%3AElephants%20Dream%20(2006)%201080p24.webm%7CFile%3AHERO%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3ASpring%20-%20Blender%20Open%20Movie.webm%7CFile%3ASprite%20Fright%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3AWING%20IT!%20-%20Blender%20Open%20Movie-full%20movie.webm%7CFile%3ASita%20Sings%20the%20Blues.webm%7CFile%3ABig%20Buck%20Bunny%204K.webm&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=320&iiextmetadatafilter=LicenseShortName%7CLicenseUrl%7CArtist%7CImageDescription",
     "type": "commons-open-cinema",
     "categories": [
       "movies"
@@ -18,6 +18,431 @@
     "playback": "Direct HTTPS MP4/WebM; playback unverified until decoded",
     "provenance": "https://commons.wikimedia.org/wiki/Category:Blender_movies",
     "terms": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-1",
+    "name": "Cine clásico · The General",
+    "url": "https://archive.org/metadata/The_General_Buster_Keaton",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "The_General_Buster_Keaton",
+    "file": "The_General.mp4",
+    "title": "The General",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-2",
+    "name": "Cine clásico · His Girl Friday",
+    "url": "https://archive.org/metadata/his_girl_friday",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "his_girl_friday",
+    "file": "his_girl_friday.mp4",
+    "title": "His Girl Friday",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-3",
+    "name": "Cine clásico · Charlie Chaplin Festival",
+    "url": "https://archive.org/metadata/charlie_chaplin_film_fest",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "charlie_chaplin_film_fest",
+    "file": "charlie_chaplin_film_fest.mp4",
+    "title": "Charlie Chaplin Festival",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-4",
+    "name": "Cine clásico · Utopia",
+    "url": "https://archive.org/metadata/utopia",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "utopia",
+    "file": "Utopia.mp4",
+    "title": "Utopia",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-5",
+    "name": "Cine clásico · The Three Stooges",
+    "url": "https://archive.org/metadata/3stooges",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "3stooges",
+    "file": "3stooges_NewApants2.mp4",
+    "title": "The Three Stooges",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-6",
+    "name": "Cine clásico · The Stranger",
+    "url": "https://archive.org/metadata/TheStranger_0",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "TheStranger_0",
+    "file": "The_Stranger.mp4",
+    "title": "The Stranger",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-7",
+    "name": "Cine clásico · Suddenly",
+    "url": "https://archive.org/metadata/suddenly",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "suddenly",
+    "file": "suddenly.mp4",
+    "title": "Suddenly",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-8",
+    "name": "Cine clásico · Dressed to Kill",
+    "url": "https://archive.org/metadata/dressed_to_kill",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "dressed_to_kill",
+    "file": "dressed_to_kill.mp4",
+    "title": "Dressed to Kill",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-9",
+    "name": "Cine clásico · Jungle Book",
+    "url": "https://archive.org/metadata/JungleBook",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "JungleBook",
+    "file": "Jungle_Book.mp4",
+    "title": "Jungle Book",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-10",
+    "name": "Cine clásico · Voyage to the Planet of Prehistoric Women",
+    "url": "https://archive.org/metadata/VoyagetothePlanetofPrehistoricWomen",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "VoyagetothePlanetofPrehistoricWomen",
+    "file": "VoyagetothePlanetofPrehistoricWomen.mp4",
+    "title": "Voyage to the Planet of Prehistoric Women",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-11",
+    "name": "Cine clásico · Sita Sings the Blues",
+    "url": "https://archive.org/metadata/Sita_Sings_the_Blues",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "Sita_Sings_the_Blues",
+    "file": "SITA_SINGS_MOVIE_ONLY.mp4",
+    "title": "Sita Sings the Blues",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-12",
+    "name": "Cine clásico · Reefer Madness",
+    "url": "https://archive.org/metadata/reefer_madness1938",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "reefer_madness1938",
+    "file": "reefer_madness1938.mp4",
+    "title": "Reefer Madness",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-13",
+    "name": "Cine clásico · Abraham Lincoln",
+    "url": "https://archive.org/metadata/abraham_lincoln",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "abraham_lincoln",
+    "file": "abraham_lincoln.mp4",
+    "title": "Abraham Lincoln",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-14",
+    "name": "Cine clásico · The Pied Piper of Hamelin",
+    "url": "https://archive.org/metadata/The_Pied_Piper_of_Hamelin",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "The_Pied_Piper_of_Hamelin",
+    "file": "pied.mp4",
+    "title": "The Pied Piper of Hamelin",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-15",
+    "name": "Cine clásico · Tarzan's Revenge",
+    "url": "https://archive.org/metadata/tarzans_revenge",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "tarzans_revenge",
+    "file": "tarzans_revenge.mp4",
+    "title": "Tarzan's Revenge",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-16",
+    "name": "Cine clásico · The Fast and the Furious (1955)",
+    "url": "https://archive.org/metadata/TheFastandtheFuriousJohnIreland1954goofyrip",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "TheFastandtheFuriousJohnIreland1954goofyrip",
+    "file": "TheFastandtheFuriousJohnIreland1954goofyrip.mp4",
+    "title": "The Fast and the Furious (1955)",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
+    "checked": "2026-12-06",
+    "enabled": true
+  },
+  {
+    "id": "archive-film-17",
+    "name": "Cine clásico · Bloody Pit of Horror",
+    "url": "https://archive.org/metadata/BloodyPitOfHorror",
+    "type": "archive-licensed-film",
+    "categories": [
+      "movies"
+    ],
+    "identifier": "BloodyPitOfHorror",
+    "file": "BloodyPitOfHorror.mp4",
+    "title": "Bloody Pit of Horror",
+    "countries": [
+      "INT"
+    ],
+    "languages": [
+      "multiple"
+    ],
+    "refreshHours": 24,
+    "status": "Candidate; import only with explicit CC license and file metadata",
+    "playback": "HTTPS MP4 candidate, not verified playback",
+    "provenance": "https://github.com/noknows08/free-stream",
+    "terms": "https://archive.org/about/terms.php",
     "checked": "2026-12-06",
     "enabled": true
   },
