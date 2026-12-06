@@ -14,6 +14,7 @@ final class ProviderEngine implements AutoCloseable {
     final ExecutorService workers=Executors.newFixedThreadPool(4);
     final File cache;
     final Map<String,String> status=new ConcurrentHashMap<>();
+    private final CatalogCircuitBreaker catalogBreaker=new CatalogCircuitBreaker();
     final Map<String,Integer> failures=new ConcurrentHashMap<>();
     final Map<String,Long> lastRequest=new HashMap<>();
     static final long TTL=30*60*1000L;
@@ -71,7 +72,14 @@ final class ProviderEngine implements AutoCloseable {
     }
     static String today(){SimpleDateFormat f=new SimpleDateFormat("yyyy-MM-dd",Locale.US);f.setTimeZone(TimeZone.getTimeZone("America/Bogota"));return f.format(new Date());}
     interface Task {List<Catalog.Entry> run()throws Exception;}
-    private Future<List<Catalog.Entry>> submit(String name,Task task){return workers.submit(()->{long t=System.currentTimeMillis();try{List<Catalog.Entry> r=task.run();status.put(name,"Respuesta correcta · "+r.size()+" elementos · "+(System.currentTimeMillis()-t)+" ms (incluye caché)");return r;}catch(Exception e){status.put(name,"No disponible · "+e.getClass().getSimpleName());return Collections.emptyList();}});}
+    private Future<List<Catalog.Entry>> submit(String name,Task task){return workers.submit(()->{
+        long t=android.os.SystemClock.elapsedRealtime();
+        if(!catalogBreaker.acquire(name,t)){status.put(name,"Proveedor ocupado o en pausa temporal · "+catalogBreaker.remainingSeconds(name,t)+" s");return Collections.emptyList();}
+        boolean ok=false;
+        try{List<Catalog.Entry> r=task.run();ok=true;status.put(name,"Respuesta correcta · "+r.size()+" elementos · "+(android.os.SystemClock.elapsedRealtime()-t)+" ms (incluye caché)");return r;}
+        catch(Exception e){if(e instanceof InterruptedException)Thread.currentThread().interrupt();status.put(name,"No disponible · "+e.getClass().getSimpleName());return Collections.emptyList();}
+        finally{catalogBreaker.complete(name,ok,android.os.SystemClock.elapsedRealtime());}
+    });}
     List<Catalog.Entry> query(String q,String section,String tmdbKey,String sportsKey,Set<String> disabled)throws Exception{
         String term=q.trim();boolean all=section.equals("all");List<Future<List<Catalog.Entry>>> fs=new ArrayList<>();
         if((all||section.equals("documentaries"))&&!disabled.contains("Wikimedia Commons"))fs.add(submit("Wikimedia Commons",()->commons(get("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="+enc((term.isEmpty()?"nature documentary":term)+" filetype:video")+"&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=320&iiextmetadatafilter=LicenseShortName%7CLicenseUrl%7CArtist%7CImageDescription"))));
