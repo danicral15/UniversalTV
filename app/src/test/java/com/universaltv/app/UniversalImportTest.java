@@ -38,4 +38,27 @@ public class UniversalImportTest {
     @Test public void htmlWithM3u8SuffixIsRejected()throws Exception{
         try{UniversalImport.detect("https://example.org/blocked.m3u8","movies",u->"<html>Access denied</html>");fail();}catch(java.io.IOException expected){}
     }
+    @Test public void githubBlobListUsesRawData()throws Exception{
+        String raw="https://raw.githubusercontent.com/example/provider/main/lists/tv.m3u";
+        UniversalImport.Found f=UniversalImport.detect("https://github.com/example/provider/blob/main/lists/tv.m3u","tv",url->{
+            assertEquals(raw,url);return "#EXTM3U\n#EXTINF:-1,Demo\nhttps://example.org/demo.m3u8\n";
+        });
+        assertEquals(raw,f.url);assertEquals("tv",f.kind);assertEquals(1,f.rows.size());
+    }
+    @Test public void githubBlobJsonUsesRawData()throws Exception{
+        String raw="https://raw.githubusercontent.com/example/provider/main/catalog.json";
+        UniversalImport.Found f=UniversalImport.detect("https://github.com/example/provider/blob/main/catalog.json","movies",url->{
+            assertEquals(raw,url);return "[{\"title\":\"Fixture\",\"category\":\"movies\",\"type\":\"metadata\",\"id\":\"fixture:1\"}]";
+        });
+        assertEquals(raw,f.url);assertEquals(1,f.rows.size());
+    }
+    @Test(expected=java.io.IOException.class) public void githubBlobScriptRejectedBeforeFetch()throws Exception{
+        UniversalImport.detect("https://github.com/example/provider/blob/main/plugin.py","tv",url->{throw new AssertionError(url);});
+    }
+    @Test(expected=java.io.IOException.class) public void githubBlobTraversalRejectedBeforeFetch()throws Exception{
+        UniversalImport.detect("https://github.com/example/provider/blob/main/../catalog.json","tv",url->{throw new AssertionError(url);});
+    }
+    @Test(expected=java.io.IOException.class) public void githubBlobQueryRejectedBeforeFetch()throws Exception{
+        UniversalImport.detect("https://github.com/example/provider/blob/main/catalog.json?raw=1","tv",url->{throw new AssertionError(url);});
+    }
 }

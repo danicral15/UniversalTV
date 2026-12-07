@@ -11,6 +11,21 @@ final class GithubProvider {
         final String url;final List<Catalog.Entry> entries;
         Found(String url,List<Catalog.Entry> entries){this.url=url;this.entries=entries;}
     }
+    /** Convert an explicit GitHub file link to its raw data URL. Never fetch executable files. */
+    static String rawDataFile(String input)throws IOException{
+        if(!Catalog.valid(input))throw new IOException("URL HTTPS de GitHub requerida");
+        URI uri=URI.create(input);
+        if(!"github.com".equalsIgnoreCase(uri.getHost())||(uri.getPort()!=-1&&uri.getPort()!=443)
+            ||uri.getRawQuery()!=null||uri.getRawFragment()!=null)throw new IOException("Enlace GitHub inválido");
+        String path=uri.getRawPath();
+        if(path==null||!path.matches("/[A-Za-z0-9-]{1,39}/[A-Za-z0-9_.-]{1,100}/blob/[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)+"))
+            throw new IOException("Usa un enlace blob de GitHub con referencia simple (sin barras ni espacios)");
+        String[] parts=path.substring(1).split("/");
+        for(String part:parts)if(part.equals(".")||part.equals(".."))throw new IOException("Ruta GitHub inválida");
+        if(!parts[parts.length-1].toLowerCase(Locale.ROOT).matches(".+\\.(m3u|m3u8|json)"))
+            throw new IOException("Solo archivos declarativos JSON, M3U o M3U8; no scripts");
+        return "https://raw.githubusercontent.com/"+parts[0]+"/"+parts[1]+"/"+String.join("/",Arrays.copyOfRange(parts,3,parts.length));
+    }
     static String prefix(String input)throws IOException{
         if(!Catalog.valid(input))throw new IOException("Se requiere enlace HTTPS de GitHub");
         URI uri=URI.create(input);

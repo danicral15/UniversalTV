@@ -14,6 +14,7 @@ final class UniversalImport {
         if(!Catalog.valid(u)||URI.create(u).getFragment()!=null||!Catalog.CATEGORIES.contains(category))throw new IOException("Formato no admitido");
         URI uri=URI.create(u);String host=uri.getHost(),path=uri.getPath().toLowerCase(Locale.ROOT);
         if("github.com".equalsIgnoreCase(host)){
+            if(path.matches("/[^/]+/[^/]+/blob/.*"))return detect(GithubProvider.rawDataFile(u),category,loader);
             GithubProvider.Found r=GithubProvider.discover(u,loader);
             return new Found("github-manifest",r.url,host,r.entries);
         }
