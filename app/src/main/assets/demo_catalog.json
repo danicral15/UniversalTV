@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sample:hotel:commons",
+    "title": "El Hotel Eléctrico (1908) · WebM",
+    "category": "movies",
+    "type": "media",
+    "urls": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b6/L%27Hotel_%C3%A9lectrique_%281908%29.webm"
+    ],
+    "year": "1908",
+    "description": "Cortometraje mudo. Muestra JSON; no se garantiza disponibilidad de red.",
+    "credit": "Segundo de Chomón · dominio público según Wikimedia Commons · https://commons.wikimedia.org/wiki/File:L%27Hotel_%C3%A9lectrique_(1908).webm"
+  },
+  {
+    "id": "sample:bbb:hls",
+    "title": "Big Buck Bunny · HLS",
+    "category": "movies",
+    "type": "media",
+    "urls": [
+      "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+    ],
+    "year": "2008",
+    "description": "Muestra JSON para probar reproducción HLS.",
+    "credit": "Blender Foundation · CC BY 3.0 · https://peach.blender.org/about/ · Mux muestra técnica"
+  }
+]

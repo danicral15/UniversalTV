@@ -539,7 +539,7 @@
     "id": "iptv-org",
     "name": "IPTV-org · Índice general",
     "url": "https://iptv-org.github.io/iptv/index.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "tv"
     ],
@@ -550,12 +550,12 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "free-tv",
@@ -1321,7 +1321,7 @@
     "id": "mametchi-iptv-org-es",
     "name": "IPTV-org · Español",
     "url": "https://iptv-org.github.io/iptv/languages/spa.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "tv"
     ],
@@ -1332,12 +1332,12 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/mametchikitty/Listas-IPTV",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "mametchi-tdt-tv",
@@ -1906,7 +1906,7 @@
     "id": "iptv-org-music",
     "name": "IPTV-org · Música",
     "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "tv"
     ],
@@ -1917,18 +1917,18 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "iptv-org-movies",
     "name": "IPTV-org · Canales de cine",
     "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "tv"
     ],
@@ -1939,18 +1939,18 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "iptv-org-sports",
     "name": "IPTV-org · Deportes",
     "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "sports"
     ],
@@ -1961,18 +1961,18 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "iptv-org-index-category",
     "name": "IPTV-org · Índice por categoría",
     "url": "https://iptv-org.github.io/iptv/index.category.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "tv"
     ],
@@ -1983,18 +1983,18 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "iptv-org-index-country",
     "name": "IPTV-org · Índice por país",
     "url": "https://iptv-org.github.io/iptv/index.country.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "tv"
     ],
@@ -2005,18 +2005,18 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "iptv-org-index-language",
     "name": "IPTV-org · Índice por idioma",
     "url": "https://iptv-org.github.io/iptv/index.language.m3u",
-    "type": "m3u",
+    "type": "reference",
     "categories": [
       "tv"
     ],
@@ -2027,12 +2027,12 @@
       "multiple"
     ],
     "refreshHours": 24,
-    "status": "Añadida por el usuario; sin comprobar disponibilidad",
+    "status": "Importación manual; no precargado según especificación del 7 de diciembre",
     "playback": "Importación M3U; reproducción sin comprobar",
     "provenance": "https://github.com/iptv-org/iptv",
     "terms": "No comprobado",
     "checked": "2026-12-05",
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "user-screenshot-001",

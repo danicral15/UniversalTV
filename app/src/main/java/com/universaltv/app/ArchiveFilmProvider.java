@@ -18,6 +18,16 @@ final class ArchiveFilmProvider {
     static boolean restricted(JSONObject o,String field){
         String s=o.optString(field,"").trim();return !s.isEmpty()&&!"false".equalsIgnoreCase(s)&&!"0".equals(s);
     }
+    static boolean videoName(String name){return name.matches("[A-Za-z0-9_. -]{1,200}")&&(name.toLowerCase(Locale.ROOT).endsWith(".mp4")||name.toLowerCase(Locale.ROOT).endsWith(".webm"));}
+    static boolean spanish(String raw)throws Exception{
+        JSONObject meta=new JSONObject(raw).optJSONObject("metadata");if(meta==null)return false;
+        Object lang=meta.opt("language");JSONArray arr=lang instanceof JSONArray?(JSONArray)lang:new JSONArray().put(lang);
+        for(int i=0;i<arr.length();i++){String x=arr.optString(i).trim().toLowerCase(Locale.ROOT);if(Arrays.asList("spa","es","esp","spanish","español","castellano","es-es","es-mx","es-419").contains(x))return true;}return false;
+    }
+    static boolean adult(JSONObject meta){
+        for(String field:Arrays.asList("subject","title","description","collection")){String x=meta.optString(field,"").toLowerCase(Locale.ROOT);if(x.matches("(?s).*\\b(pornography|pornographic|pornografía|xxx|adult film|adult video)\\b.*"))return true;}
+        return restricted(meta,"adult")||restricted(meta,"adult_content");
+    }
     static List<Catalog.Entry> discover(String identifier,String raw)throws Exception{
         JSONObject root=new JSONObject(raw),meta=root.optJSONObject("metadata");
         if(meta==null||!identifier.equals(meta.optString("identifier")))return Collections.emptyList();
@@ -28,7 +38,7 @@ final class ArchiveFilmProvider {
         for(int i=0;i<Math.min(files.length(),1000);i++){
             JSONObject f=files.optJSONObject(i);if(f==null)continue;
             String name=f.optString("name");long size=f.optLong("size",0);
-            if(!name.matches("[A-Za-z0-9_. -]{1,200}")||!name.toLowerCase(Locale.ROOT).endsWith(".mp4")||restricted(f,"private")||size<=0)continue;
+            if(!videoName(name)||restricted(f,"private")||size<=0)continue;
             // Prefer substantial files over preview clips; keep bounded resolution/size heuristics.
             if(size>bestSize){best=f;bestSize=size;}
         }
@@ -39,8 +49,8 @@ final class ArchiveFilmProvider {
         JSONObject root=new JSONObject(raw),meta=root.optJSONObject("metadata");
         if(meta==null)return Collections.emptyList();
         String id=p.getString("identifier"),file=p.getString("file");
-        if(!id.matches("[A-Za-z0-9_.-]{1,150}")||!file.matches("[A-Za-z0-9_. -]{1,200}")||!file.toLowerCase(Locale.ROOT).endsWith(".mp4"))return Collections.emptyList();
-        if(!id.equals(meta.optString("identifier"))||!"movies".equals(meta.optString("mediatype"))||restricted(meta,"access-restricted-item")||restricted(meta,"is_dark")||restricted(root,"is_dark"))return Collections.emptyList();
+        if(!id.matches("[A-Za-z0-9_.-]{1,150}")||!videoName(file))return Collections.emptyList();
+        if(!id.equals(meta.optString("identifier"))||!"movies".equals(meta.optString("mediatype"))||adult(meta)||restricted(meta,"access-restricted-item")||restricted(meta,"is_dark")||restricted(root,"is_dark"))return Collections.emptyList();
         String rights=license(meta.optString("licenseurl"));
         String creator=ProviderEngine.clean(meta.optString("creator"));
         if(rights.isEmpty()||(!rights.contains("/zero/")&&creator.trim().isEmpty()))return Collections.emptyList();
